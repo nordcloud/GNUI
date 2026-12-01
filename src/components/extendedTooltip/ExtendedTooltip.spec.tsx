@@ -71,7 +71,9 @@ describe("hover", () => {
     expect(screen.queryByText(caption)).not.toBeInTheDocument();
     const button = screen.getByRole("button");
     userEvent.hover(button);
-    await expect(screen.findByRole("tooltip")).resolves.toHaveTextContent(caption);
+    await expect(screen.findByRole("tooltip")).resolves.toHaveTextContent(
+      caption
+    );
     userEvent.unhover(button);
     await waitForClosed();
   });
@@ -91,7 +93,9 @@ describe("keyboard focus", () => {
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
     userEvent.tab();
     expect(screen.getByText("Trigger")).toHaveFocus();
-    await expect(screen.findByRole("tooltip")).resolves.toHaveTextContent(caption);
+    await expect(screen.findByRole("tooltip")).resolves.toHaveTextContent(
+      caption
+    );
     userEvent.tab();
     expect(screen.getByText("Other")).toHaveFocus();
     await waitForClosed();

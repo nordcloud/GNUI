@@ -532,3 +532,45 @@ export const OtherComponents: StoryObj = {
 
   name: "otherComponents",
 };
+
+export const KeyboardFocus: StoryObj = {
+  render: () => (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "flex-start",
+        gap: "1rem",
+        paddingTop: "1rem",
+      }}
+    >
+      <span style={{ color: "black" }}>
+        Press Tab to move focus between the buttons and show their tooltips,
+        press Esc to dismiss a tooltip without moving focus.
+      </span>
+      <div style={{ display: "flex", gap: "2rem" }}>
+        <ExtendedTooltip caption="Edit">
+          <button type="button" aria-label="Edit">
+            <SVGIcon name="edit" color="primary" />
+          </button>
+        </ExtendedTooltip>
+        <ExtendedTooltip caption="Copy">
+          <button type="button" aria-label="Copy">
+            <SVGIcon name="copy" color="primary" />
+          </button>
+        </ExtendedTooltip>
+        <ExtendedTooltip caption="Help" showTimeout={300} hideTimeout={100}>
+          <button type="button" aria-label="Help">
+            <SVGIcon name="help" color="primary" />
+          </button>
+        </ExtendedTooltip>
+      </div>
+    </div>
+  ),
+
+  play: ({ canvasElement }) => {
+    canvasElement.querySelector("button")?.focus();
+  },
+
+  name: "keyboardFocus",
+};
