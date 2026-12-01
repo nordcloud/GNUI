@@ -49,6 +49,8 @@ export function ExtendedTooltip({
 }: ExtendedTooltipProps) {
   const wrapperRef = React.useRef<HTMLDivElement>(null);
   const tooltipRef = React.useRef<HTMLDivElement>(null);
+  const pointerDownRef = React.useRef(false);
+  const pointerDownTimerRef = React.useRef(-1);
 
   const viewportDimensions = useViewportDimensions(
     adjustPositionToViewportSize
@@ -66,6 +68,54 @@ export function ExtendedTooltip({
   }, [updateIsHovered]);
 
   useEvent({ name: "scroll", handler: handleScroll });
+
+  const handleKeyDown = React.useCallback(
+    (event?: Event) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape") {
+        updateIsHovered(false, 0);
+      }
+    },
+    [updateIsHovered]
+  );
+
+  // Esc dismisses an open tooltip without moving focus.
+  useEvent({ name: "keydown", handler: isHovered ? handleKeyDown : null });
+
+  React.useEffect(() => {
+    return () => {
+      window.clearTimeout(pointerDownTimerRef.current);
+    };
+  }, []);
+
+  const handlePointerDownCapture = () => {
+    // Focus caused by a pointer is dispatched synchronously after pointerdown,
+    // so the flag only needs to live until the end of the current task.
+    pointerDownRef.current = true;
+    window.clearTimeout(pointerDownTimerRef.current);
+    pointerDownTimerRef.current = window.setTimeout(() => {
+      pointerDownRef.current = false;
+    }, 0);
+  };
+
+  const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (isKeyboardFocus(event.target, pointerDownRef.current)) {
+      updateIsHovered(true, showTimeout);
+    }
+  };
+
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    const nextFocused = event.relatedTarget;
+
+    // Focus moving between elements inside the wrapper keeps the tooltip open.
+    if (
+      nextFocused instanceof Node &&
+      wrapperRef.current?.contains(nextFocused)
+    ) {
+      return;
+    }
+
+    updateIsHovered(false, hideTimeout);
+  };
 
   React.useEffect(() => {
     if (
@@ -101,6 +151,9 @@ export function ExtendedTooltip({
       display={display}
       onPointerEnter={() => updateIsHovered(true, showTimeout)}
       onPointerLeave={() => updateIsHovered(false, hideTimeout)}
+      onPointerDownCapture={handlePointerDownCapture}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
     >
       <Tooltip
         isHovered={isHovered}
@@ -108,11 +161,25 @@ export function ExtendedTooltip({
         tooltipRef={tooltipRef}
         status={status}
         positionStyle={positionStyle}
+        role="tooltip"
         {...rest}
       />
       {children}
     </TooltipWrapper>
   );
+}
+
+function isKeyboardFocus(target: EventTarget, isPointerDown: boolean) {
+  if (target instanceof Element) {
+    try {
+      return target.matches(":focus-visible");
+    } catch {
+      // `:focus-visible` is not supported (e.g. jsdom, old browsers),
+      // fall back to checking whether the focus was caused by a pointer.
+    }
+  }
+
+  return !isPointerDown;
 }
 
 type TooltipProps = React.HTMLAttributes<HTMLDivElement> & {
