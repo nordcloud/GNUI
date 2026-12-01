@@ -81,9 +81,10 @@ describe("hover", () => {
   it("hides on scroll", async () => {
     getComponent();
     userEvent.hover(screen.getByRole("button"));
-    await screen.findByRole("tooltip");
+    await expect(screen.findByRole("tooltip")).resolves.toBeInTheDocument();
     fireEvent.scroll(window);
     await waitForClosed();
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 });
 
