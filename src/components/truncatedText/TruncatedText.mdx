@@ -1,0 +1,55 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as TruncatedTextStories from "./TruncatedText.stories";
+
+<Meta of={TruncatedTextStories} />
+
+# TruncatedText & MiddleTruncate
+
+> `TruncatedText` cuts text on one line with an ellipsis. `MiddleTruncate` shortens a long identifier to `prefix...suffix`. Both show the full text in an `ExtendedTooltip` on hover. See [Overflow & Text Truncation](?path=/docs/patterns-overflowtruncation--docs) for examples and requirements.
+
+## Usage
+
+- The parent must have a width that does not depend on the text. In a table use `table-layout: fixed`, in a flex row give a wrapper around the component `min-width: 0`. See [Requirements](?path=/docs/patterns-overflowtruncation--docs#requirements).
+- The components do not set font or color. They inherit them from the parent. For a secondary label set `text02` on the parent.
+- `children` must be a string.
+- The tooltip opens on hover only and is not reliably available on touch. Do not cut values that users must read or copy.
+
+## Properties
+
+Both components share the properties below. `prefixLength` and `suffixLength` apply to `MiddleTruncate` only.
+
+|    properties | required | type                                                      | description                                                       |
+| ------------: | :------: | :-------------------------------------------------------- | :---------------------------------------------------------------- |
+|      children |   true   | string                                                    | Text to display                                                   |
+|      position |  false   | <code>start</code>, <code>end</code>, <code>center</code> | Alignment of the tooltip along the text, default `start`          |
+| tooltipZIndex |  false   | number                                                    | z-index of the tooltip, default `theme.zindex.sticky`             |
+|          href |  false   | string                                                    | Renders the text as a plain `<a>` link                            |
+|       onClick |  false   | function                                                  | Click handler of the link, used together with `href`              |
+|            as |  false   | React.ElementType                                         | Element used for the text line, default `div`                     |
+|     className |  false   | string                                                    | Class name of the outer wrapper                                   |
+|  prefixLength |  false   | number                                                    | `MiddleTruncate` only. Characters kept at the start, default `14` |
+|  suffixLength |  false   | number                                                    | `MiddleTruncate` only. Characters kept at the end, default `10`   |
+
+## TruncatedText
+
+> Text that does not fit is cut with an ellipsis. Hover over it to see the full text. Text that fits is shown as is, without a tooltip.
+
+<Canvas of={TruncatedTextStories.Basic} />
+
+## Link
+
+> With `href` the text is rendered as a link. `href` creates a plain `<a>`, so with a client-side router call `event.preventDefault()` in `onClick` and navigate yourself.
+
+<Canvas of={TruncatedTextStories.WithLink} />
+
+## MiddleTruncate
+
+> Strings longer than `prefixLength + suffixLength + 3` characters (27 by default) are shortened by character count, regardless of the container width. The tooltip then always shows the full string. If the shortened string is still wider than the container, it is also cut with an ellipsis.
+
+<Canvas of={TruncatedTextStories.MiddleTruncation} />
+
+> The same string in a narrow container is shortened and then cut at the end.
+
+<Canvas of={TruncatedTextStories.MiddleTruncationNarrow} />
+
+> The defaults suit short identifiers. For a long ARN, `prefixLength={16}` and `suffixLength={15}` give `arn:aws:iam::123...udExecutionRole`: only the start of the account ID is kept, and the cut falls inside the role name. Choose the lengths for your data and check the result.

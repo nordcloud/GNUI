@@ -5,8 +5,10 @@ import * as TagStories from "./Tag.stories";
 
 # Tag
 
-- `color`: `string` – _optional_, Default Tag background color is `theme.colors.lights[2]` [list of available colors](?path=/docs/foundation-styleguide--colors)
-- `colorText`: `string` – _optional_, Default Tag text color is `theme.colors.primary` [list of available colors](?path=/docs/foundation-styleguide--colors)
+> To show a collection of tags that limits how many are visible, use [`TagGroup`](?path=/docs/components-taggroup--docs).
+
+- `color`: `string` – _optional_, Default Tag background color is `theme.color.interactive.secondary` (grey) [list of available colors](?path=/docs/foundation-styleguide--colors)
+- `colorText`: `string` – _optional_, Text color. Without `color` the text inherits the color of its parent. With `color` it is `theme.color.text.text04` (white in the light theme) [list of available colors](?path=/docs/foundation-styleguide--colors)
 - `text`: `string` — _optional_, Tag content
 - `icon`: `string` — optional, icon to be placed inside the tag [list of available icons](?path=/docs/components-svgicon--ui)
 - `onClick`: `function` — _optional_
@@ -15,14 +17,16 @@ import * as TagStories from "./Tag.stories";
 
 <Canvas of={TagStories.TagDefault} />
 
+## Text color
+
+> Without `color` the tag is grey and its text inherits the color of the parent. With `color` the text is `text04` (white in the light theme). Use `colorText` to change it. `color` accepts the theme names listed below or any valid CSS color string (for example `#d4380d`). With a CSS color the text is also white, so check the contrast. For a grey tag with dark text, do not pass `color`.
+
 ## Colored Tag with close button
 
-> `color` props can be used in two ways: as an action colors build with `theme` (`accent`, `danger`, `success`, `warning`, `notification`, `primary` "red", `redInverse`, `pink`, `purple`, `indigo`, `blue`, `blueInverse`, `grey`, `greyInverse`, `cyan`, `teal`, `green`, `greenInverse`, `lightGreen`, `yellow`, `orange`,`orangeInverse`)
+> `color` can be used in two ways: as a theme color name or as a CSS color string. Theme color names: `accent`, `danger`, `success`, `warning`, `notification`, `primary` "red", `redInverse`, `pink`, `purple`, `indigo`, `blue`, `blueInverse`, `grey`, `greyInverse`, `cyan`, `teal`, `green`, `greenInverse`, `lightGreen`, `yellow`, `orange`, `orangeInverse`.
 
 <Canvas of={TagStories.CloseButton} />
 
 ## Colored Tag with icons
-
-> By default, if you use custom colors text color will be `snowWhite` you can change text color using additional props `textColor`
 
 <Canvas of={TagStories.TagWithIcon} />

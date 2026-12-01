@@ -1,0 +1,61 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as TruncationStories from "./OverflowTruncation.stories";
+
+<Meta of={TruncationStories} />
+
+# Overflow & Text Truncation
+
+Components for text that does not fit its container.
+
+## Components
+
+| Component        | Use for                                                   | Tooltip               |
+| :--------------- | :-------------------------------------------------------- | :-------------------- |
+| `TruncatedText`  | Single-line text with an end ellipsis                     | Only when cut         |
+| `MiddleTruncate` | Long identifiers and URLs, shortened to `prefix...suffix` | Always when shortened |
+| `TagGroup`       | Tag collections: shows `maxCount` tags and a `+N` tag     | Lists the hidden tags |
+
+See [`TruncatedText`](?path=/docs/components-truncatedtext--docs) and [`TagGroup`](?path=/docs/components-taggroup--docs) for properties.
+
+## Behavior
+
+- The tooltip opens on pointer hover only. It does not open on keyboard focus and is not reliably available on touch, so do not cut a value that users must read or copy.
+- `TruncatedText` shows the tooltip only when the text is actually cut.
+- `TagGroup` never cuts the text of a tag. Tags beyond `maxCount` are collapsed into the `+N` tag. The component does not measure the container, so make the column wide enough for `maxCount` tags.
+- There is no component for multi-line clamping yet. Text that is not cut wraps.
+
+## Requirements
+
+`TruncatedText` only cuts text when its parent has a width that does not depend on the text.
+
+- **Flex row:** `TruncatedText` itself can shrink. If you wrap it in another flex item, give that wrapper `min-width: 0`, otherwise it never shrinks below the text width.
+- **Table:** use `table-layout: fixed` and set the width of the other columns, as in the examples below. In an auto layout the column grows with the text and nothing is cut. For a column with a percent width, wrap the text in an element with `contain: inline-size`.
+- **Actions next to the text** (copy button, tag): place them as siblings of the text, outside of `TruncatedText`.
+
+For `TagGroup`:
+
+- **Table cell:** set `nowrap` so the tags stay on one line and the row keeps its height. The column must be wide enough for `maxCount` tags and the `+N` tag.
+
+## Name in a table cell
+
+> The name is cut when the column is too narrow. The type below it is a secondary label and is cut the same way. Hover over the text to see it in full.
+
+<Canvas of={TruncationStories.TableCell} />
+
+## Tag collections
+
+> Tags beyond `maxCount` are collapsed into the `+N` tag.
+
+<Canvas of={TruncationStories.TagCollectionOverflow} />
+
+## Tag collection in a table
+
+> Move the slider to compare how many tags fit in the column.
+
+<Canvas of={TruncationStories.TagCollectionInTable} />
+
+## Custom components
+
+> Use the `useTruncation` hook to detect a cut element in your own components.
+
+It returns `isTruncated`, `targetRef`, `element` and `checkTruncation`. Attach `targetRef` to a single-line element that is cut with `overflow: hidden`. `isTruncated` is `true` when `scrollWidth > clientWidth` and is recalculated when the element is resized. Pass `deps` to recalculate when the text changes. Pass `enabled: false` to skip the check.

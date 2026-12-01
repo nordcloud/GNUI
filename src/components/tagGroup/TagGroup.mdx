@@ -1,0 +1,42 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as TagGroupStories from "./TagGroup.stories";
+
+<Meta of={TagGroupStories} />
+
+# TagGroup
+
+> Wraps multiple [`Tag`](?path=/docs/components-tag--docs) elements and collapses the ones above `maxCount` into a `+N` tag. Hover over it to see the hidden tags. See [Overflow & Text Truncation](?path=/docs/patterns-overflowtruncation--docs) for examples and requirements.
+
+## TagGroup properties
+
+|    properties | required | type                   | description                                                                |
+| ------------: | :------: | :--------------------- | :------------------------------------------------------------------------- |
+|      children |   true   | <code>ReactNode</code> | Collection of `Tag` elements                                               |
+|      maxCount |  false   | number                 | Maximum number of visible tags before collapsing, default `3`              |
+|           gap |  false   | string                 | Gap between tags, default `theme.spacing.spacing01`                        |
+|        nowrap |  false   | boolean                | Keeps all tags on one line, for table cells. Default `false`               |
+| tooltipZIndex |  false   | number                 | z-index of the tooltip with the hidden tags, default `theme.zindex.sticky` |
+|     className |  false   | string                 | Class name of the wrapper, for example for `styled(TagGroup)`              |
+
+Other HTML attributes of a `div`, such as `data-testid` or `aria-label`, are passed to the wrapper.
+
+- Pass `Tag` elements as direct children. A fragment counts as one child, so `maxCount` does not apply to the tags inside it.
+- Empty children (`false`, `null`, `undefined`) are ignored, so `{condition && <Tag />}` is safe.
+- `Tag` has its own `4px` right and bottom margin. It adds to `gap`.
+- The tooltip of the `+N` tag is aligned to the start of the tag. Hidden tags are listed in a column, and the list scrolls after `15rem`.
+
+## Default
+
+> Shows the first 3 tags. The other 3 are listed in the tooltip of the `+3` tag. The tooltip opens on hover only, so do not put information in hidden tags that users cannot find elsewhere.
+
+<Canvas of={TagGroupStories.Default} />
+
+## All tags visible
+
+> When the number of tags is not greater than `maxCount`, no `+N` tag is shown.
+
+<Canvas of={TagGroupStories.AllTagsVisible} />
+
+## In a table cell
+
+> Set `nowrap` so the tags stay on one line and every row keeps the same height. See the [table example](?path=/docs/patterns-overflowtruncation--docs#tag-collection-in-a-table).
