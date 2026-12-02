@@ -16,6 +16,7 @@ import * as TimeRangePickerStories from "./TimeRangePicker.stories";
 |          weekCounts |  false   | DailyCount\[]                                 | Item counts in each time range (Type "Hours" only)                                                                                    |
 |       countsLoading |  false   | boolean                                       | Loading state of week counts (Type "Hours" only)                                                                                      |
 |        disabledDays |  false   | Matcher\[]                                    | Dates not allowed to select                                                                                                           |
+|    daysWithActivity |  false   | Date\[]                                       | Days with logs/activity; blue dot under day number in month calendar (Hours type)                                                     |
 | keepSelectedWeekday |  false   | boolean                                       | Whether to preserve week day selection when changing week (Type "Hours" only)                                                         |
 |            onChange |   true   | <code>(newTimeRange: Interval) => void</code> | Function to handle timeRange change                                                                                                   |
 |        onWeekChange |  false   | <code>(monday: Date) => void</code>           | Function to submit when showing week updates (Type "Hours" only)                                                                      |
@@ -57,3 +58,9 @@ type Matcher = (boolean | (date: Date)) => boolean | Date | Date[] | DateRange |
 ## Type "Hours" with Histogram
 
 <Canvas of={TimeRangePickerStories.TimerangepickerOfHoursWithHistogram} />
+
+## Type "Hours" with activity dots
+
+Open the calendar icon to see dots for `daysWithActivity`.
+
+<Canvas of={TimeRangePickerStories.TimerangepickerOfHoursWithActivityDots} />

@@ -259,6 +259,29 @@ export const mainCss = css`
     font-weight: bold;
   }
 
+  .rdp-day_hasActivity {
+    position: relative;
+  }
+
+  .rdp-day_hasActivity::after {
+    content: "";
+    position: absolute;
+    bottom: ${theme.spacing.spacing01};
+    left: 50%;
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 100%;
+    background-color: ${theme.color.support.blue};
+    transform: translateX(-50%);
+  }
+
+  .rdp-day_hasActivity.rdp-day_selected::after,
+  .rdp-day_hasActivity:hover:not([disabled])::after,
+  .rdp-day_hasActivity:focus:not([disabled])::after,
+  .rdp-day_hasActivity:active:not([disabled])::after {
+    background-color: ${theme.colors.lights[0]};
+  }
+
   .rdp-day_selected:not([disabled]),
   .rdp-day_selected:focus:not([disabled]),
   .rdp-day_selected:active:not([disabled]),

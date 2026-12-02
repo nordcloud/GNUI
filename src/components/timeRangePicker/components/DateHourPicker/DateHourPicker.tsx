@@ -28,6 +28,7 @@ const toCustomTimeRange = (timeRange: TimeRangeOption): TimeRangeOption => ({
 type Props = DatesPickerProps & {
   weekCounts?: DailyCount[];
   countsLoading?: boolean;
+  daysWithActivity?: Date[];
   keepSelectedWeekday?: boolean;
   onWeekChange?: (monday: Date) => void;
 };
@@ -37,6 +38,7 @@ export function DateHourPicker({
   weekCounts,
   countsLoading = false,
   disabledDays,
+  daysWithActivity,
   keepSelectedWeekday = false,
   onChange,
   onWeekChange,
@@ -209,6 +211,16 @@ export function DateHourPicker({
                 selected={selectedDate}
                 defaultMonth={selectedDate}
                 disabled={disabledDays}
+                modifiers={
+                  daysWithActivity
+                    ? { hasActivity: daysWithActivity }
+                    : undefined
+                }
+                modifiersClassNames={
+                  daysWithActivity
+                    ? { hasActivity: "rdp-day_hasActivity" }
+                    : undefined
+                }
                 onSelect={(selectedDay: Date | undefined) => {
                   handleDateSelection(selectedDay);
                   closeCalendar();

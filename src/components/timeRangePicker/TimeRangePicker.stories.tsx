@@ -165,3 +165,33 @@ export const TimerangepickerOfHoursWithHistogram: StoryObj<
   render: () => <TimerangepickerOfHoursWithHistogramComponent />,
   name: "timerangepicker of hours with histogram",
 };
+
+function TimerangepickerOfHoursWithActivityDotsComponent() {
+  const initValue = getDefaultInitTimeRange();
+  const [value, setValue] = useState<TimeRangeValue>(initValue);
+  const selected = new Date(initValue.start);
+  const daysWithActivity = [5, 12, 19, selected.getDate(), 24].map(
+    (day) => new Date(selected.getFullYear(), selected.getMonth(), day)
+  );
+
+  return (
+    <>
+      <TimeRangePicker
+        initTimeRange={initValue}
+        daysWithActivity={daysWithActivity}
+        onChange={setValue}
+      />
+      <Spacer height="20rem" />
+      <div id="result-hours-with-activity">
+        Current Value:{JSON.stringify(value)}
+      </div>
+    </>
+  );
+}
+
+export const TimerangepickerOfHoursWithActivityDots: StoryObj<
+  typeof TimeRangePicker
+> = {
+  render: () => <TimerangepickerOfHoursWithActivityDotsComponent />,
+  name: "timerangepicker of hours with activity dots",
+};
