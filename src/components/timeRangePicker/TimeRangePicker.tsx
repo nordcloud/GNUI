@@ -15,9 +15,11 @@ export function TimeRangePicker({
   countsLoading = false,
   disabledDays,
   daysWithActivity,
+  daysWithActivityLoading = false,
   keepSelectedWeekday = false,
   onChange,
   onWeekChange,
+  onMonthChange,
 }: Props) {
   if (type === "Days") {
     return (
@@ -35,9 +37,11 @@ export function TimeRangePicker({
       countsLoading={countsLoading}
       disabledDays={disabledDays}
       daysWithActivity={daysWithActivity}
+      daysWithActivityLoading={daysWithActivityLoading}
       keepSelectedWeekday={keepSelectedWeekday}
       onChange={onChange}
       onWeekChange={onWeekChange}
+      onMonthChange={onMonthChange}
     />
   );
 }

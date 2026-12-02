@@ -128,6 +128,28 @@ export const mainCss = css`
     font-weight: bold;
   }
 
+  .rdp-month {
+    position: relative;
+  }
+
+  .rdp-table {
+    transition: opacity 0.2s;
+  }
+
+  .rdp-loading .rdp-table {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .rdp-loading_spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
   .rdp-nav {
     white-space: nowrap;
   }
