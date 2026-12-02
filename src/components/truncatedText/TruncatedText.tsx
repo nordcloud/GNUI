@@ -37,7 +37,7 @@ const Line = styled.div`
 
 /**
  * Shows text on a single line and cuts it with an ellipsis.
- * Automatically displays an ExtendedTooltip ONLY when the text is actually cut.
+ * Automatically displays an ExtendedTooltip only when the text is actually cut.
  */
 export function TruncatedText({
   children,
