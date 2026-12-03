@@ -59,6 +59,8 @@ export function useTruncation({
         resizeObserverRef.current = null;
       };
     }
+    // `deps` is a caller-provided list that intentionally re-triggers the check.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [element, enabled, checkTruncation, ...deps]);
 
   return {

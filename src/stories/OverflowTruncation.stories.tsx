@@ -75,7 +75,7 @@ function TableCellDemo() {
           min="280"
           max="640"
           value={width}
-          onChange={(e) => setWidth(Number(e.target.value))}
+          onChange={(event) => setWidth(Number(event.target.value))}
         />
       </SliderWrapper>
 
@@ -149,7 +149,7 @@ function TagCollectionDemo() {
           min="1"
           max={regions.length}
           value={maxCount}
-          onChange={(e) => setMaxCount(Number(e.target.value))}
+          onChange={(event) => setMaxCount(Number(event.target.value))}
         />
       </SliderWrapper>
 
