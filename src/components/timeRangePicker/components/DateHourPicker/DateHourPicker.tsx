@@ -1,9 +1,10 @@
-import { useState, useEffect, useRef } from "react";
-import { isSameDay, previousMonday, nextMonday } from "date-fns";
-import { DayPicker } from "react-day-picker";
+import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { isSameDay, previousMonday, nextMonday, startOfMonth } from "date-fns";
+import { CaptionLabel, CaptionLabelProps, DayPicker } from "react-day-picker";
 import { When } from "react-if";
 import { useClickOutside, useDisclosure } from "../../../../hooks";
 import { Datepicker } from "../../../datepicker";
+import { Spinner } from "../../../spinner";
 import { DateOption, TimeRangeOption } from "../../types";
 import { DEFAULT_TIME_RANGE_OPTIONS } from "../constants";
 import { Row, IconButton, DatepickerContainer } from "../styles";
@@ -25,11 +26,35 @@ const toCustomTimeRange = (timeRange: TimeRangeOption): TimeRangeOption => ({
   end: timeRange.end === "24:00" ? "23:59" : timeRange.end,
 });
 
+const ActivityLoadingContext = createContext(false);
+
+// Shows a spinner centered over the month grid while activity days are loading.
+// It is absolutely positioned (see datepicker styles), so it does not affect
+// the caption layout or collide with the month navigation buttons.
+function CaptionLabelWithSpinner(props: CaptionLabelProps) {
+  const isLoading = useContext(ActivityLoadingContext);
+  return (
+    <>
+      <CaptionLabel {...props} />
+      {isLoading && (
+        <span className="rdp-loading_spinner">
+          <Spinner size="md" />
+        </span>
+      )}
+    </>
+  );
+}
+
+const calendarComponents = { CaptionLabel: CaptionLabelWithSpinner };
+
 type Props = DatesPickerProps & {
   weekCounts?: DailyCount[];
   countsLoading?: boolean;
+  daysWithActivity?: Date[];
+  daysWithActivityLoading?: boolean;
   keepSelectedWeekday?: boolean;
   onWeekChange?: (monday: Date) => void;
+  onMonthChange?: (month: Date) => void;
 };
 
 export function DateHourPicker({
@@ -37,9 +62,12 @@ export function DateHourPicker({
   weekCounts,
   countsLoading = false,
   disabledDays,
+  daysWithActivity,
+  daysWithActivityLoading = false,
   keepSelectedWeekday = false,
   onChange,
   onWeekChange,
+  onMonthChange,
 }: Props) {
   const [selectedDate, setSelectedDate] = useState<Date>(
     getTimeRangeDate(initTimeRange, "Hours")
@@ -77,6 +105,15 @@ export function DateHourPicker({
     active: isCalendarActive,
     onClickAway: closeCalendar,
   });
+
+  const handleToggleCalendar = () => {
+    // The calendar is remounted on every open and starts on the month of the
+    // selected date; DayPicker does not report that month itself.
+    if (!isCalendarActive) {
+      onMonthChange?.(startOfMonth(selectedDate));
+    }
+    toggleCalendar();
+  };
 
   useEffect(() => {
     // weekCounts is updated async after week change
@@ -200,20 +237,45 @@ export function DateHourPicker({
           <IconButton
             severity="medium"
             icon="calendar"
-            onClick={toggleCalendar}
+            onClick={handleToggleCalendar}
           />
-          <Datepicker className="daypicker-panel">
+          <Datepicker
+            className="daypicker-panel"
+            aria-busy={daysWithActivityLoading}
+          >
             <When condition={isCalendarActive}>
-              <DayPicker
-                mode="single"
-                selected={selectedDate}
-                defaultMonth={selectedDate}
-                disabled={disabledDays}
-                onSelect={(selectedDay: Date | undefined) => {
-                  handleDateSelection(selectedDay);
-                  closeCalendar();
-                }}
-              />
+              <ActivityLoadingContext.Provider value={daysWithActivityLoading}>
+                <DayPicker
+                  mode="single"
+                  selected={selectedDate}
+                  defaultMonth={selectedDate}
+                  disabled={disabledDays}
+                  components={calendarComponents}
+                  className={
+                    daysWithActivityLoading ? "rdp-loading" : undefined
+                  }
+                  modifiers={
+                    daysWithActivity
+                      ? { hasActivity: daysWithActivity }
+                      : undefined
+                  }
+                  modifiersClassNames={
+                    daysWithActivity
+                      ? { hasActivity: "rdp-day_hasActivity" }
+                      : undefined
+                  }
+                  onMonthChange={onMonthChange}
+                  onSelect={(selectedDay: Date | undefined) => {
+                    // pointer-events is disabled while loading, this also
+                    // covers keyboard selection
+                    if (daysWithActivityLoading) {
+                      return;
+                    }
+                    handleDateSelection(selectedDay);
+                    closeCalendar();
+                  }}
+                />
+              </ActivityLoadingContext.Provider>
             </When>
           </Datepicker>
         </DatepickerContainer>

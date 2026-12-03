@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
-import { addDays, previousMonday } from "date-fns";
+import { addDays, getDaysInMonth, previousMonday } from "date-fns";
 import { Spacer } from "../spacer";
 import { getDefaultInitTimeRange } from "./components/utils";
 import { TimeRangePicker } from "./TimeRangePicker";
@@ -164,4 +164,126 @@ export const TimerangepickerOfHoursWithHistogram: StoryObj<
 > = {
   render: () => <TimerangepickerOfHoursWithHistogramComponent />,
   name: "timerangepicker of hours with histogram",
+};
+
+function TimerangepickerOfHoursWithActivityDotsComponent() {
+  const initValue = getDefaultInitTimeRange();
+  const [value, setValue] = useState<TimeRangeValue>(initValue);
+  const selected = new Date(initValue.start);
+  const daysWithActivity = [5, 12, 19, selected.getDate(), 24].map(
+    (day) => new Date(selected.getFullYear(), selected.getMonth(), day)
+  );
+
+  return (
+    <>
+      <TimeRangePicker
+        initTimeRange={initValue}
+        daysWithActivity={daysWithActivity}
+        onChange={setValue}
+      />
+      <Spacer height="20rem" />
+      <div id="result-hours-with-activity">
+        Current Value:{JSON.stringify(value)}
+      </div>
+    </>
+  );
+}
+
+export const TimerangepickerOfHoursWithActivityDots: StoryObj<
+  typeof TimeRangePicker
+> = {
+  render: () => <TimerangepickerOfHoursWithActivityDotsComponent />,
+  name: "timerangepicker of hours with activity dots",
+};
+
+// Simulates loading activity days from an API, with a random delay per month.
+const monthKey = (month: Date) => `${month.getFullYear()}-${month.getMonth()}`;
+
+const MIN_LOAD_DELAY_MS = 300;
+const MAX_LOAD_DELAY_MS = 2000;
+const ACTIVE_DAY_PROBABILITY = 0.4;
+
+const mockFetchActivityDays = (month: Date): Promise<Date[]> =>
+  new Promise((resolve) => {
+    const delay =
+      MIN_LOAD_DELAY_MS +
+      Math.random() * (MAX_LOAD_DELAY_MS - MIN_LOAD_DELAY_MS);
+    setTimeout(() => {
+      const days = Array.from(
+        { length: getDaysInMonth(month) },
+        (_, index) => index + 1
+      )
+        .filter(() => Math.random() < ACTIVE_DAY_PROBABILITY)
+        .map((day) => new Date(month.getFullYear(), month.getMonth(), day));
+      resolve(days);
+    }, delay);
+  });
+
+function TimerangepickerOfHoursWithLazilyLoadedActivityDotsComponent() {
+  const initValue = getDefaultInitTimeRange();
+  const [value, setValue] = useState<TimeRangeValue>(initValue);
+  const [activityByMonth, setActivityByMonth] = useState<
+    Record<string, Date[]>
+  >({});
+  const [loadingMonths, setLoadingMonths] = useState<string[]>([]);
+  const [visibleMonth, setVisibleMonth] = useState(
+    () => new Date(initValue.start)
+  );
+  const requested = useRef(new Set<string>());
+
+  const loadMonth = useCallback((month: Date) => {
+    const key = monthKey(month);
+    if (requested.current.has(key)) {
+      return;
+    }
+    requested.current.add(key);
+    setLoadingMonths((prev) => [...prev, key]);
+    void mockFetchActivityDays(month).then((days) => {
+      setActivityByMonth((prev) => ({ ...prev, [key]: days }));
+      setLoadingMonths((prev) => prev.filter((item) => item !== key));
+    });
+  }, []);
+
+  const showMonth = useCallback(
+    (month: Date) => {
+      setVisibleMonth(month);
+      loadMonth(month);
+    },
+    [loadMonth]
+  );
+
+  // Optional warm-up: onMonthChange fires when the calendar opens or navigates,
+  // loading here makes the first open instant
+  useEffect(() => {
+    showMonth(new Date(initValue.start));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const daysWithActivity = Object.values(activityByMonth).flat();
+
+  return (
+    <>
+      <TimeRangePicker
+        initTimeRange={initValue}
+        daysWithActivity={daysWithActivity}
+        daysWithActivityLoading={loadingMonths.includes(monthKey(visibleMonth))}
+        onMonthChange={showMonth}
+        onChange={setValue}
+      />
+      <Spacer height="20rem" />
+      <div id="result-hours-with-lazily-loaded-activity">
+        Current Value:{JSON.stringify(value)}
+      </div>
+      <div>Visible month: {monthKey(visibleMonth)}</div>
+      <div>Loading months: {loadingMonths.join(", ") || "none"}</div>
+      <div>Loaded months: {Object.keys(activityByMonth).join(", ")}</div>
+    </>
+  );
+}
+
+export const TimerangepickerOfHoursWithLazilyLoadedActivityDots: StoryObj<
+  typeof TimeRangePicker
+> = {
+  render: () => <TimerangepickerOfHoursWithLazilyLoadedActivityDotsComponent />,
+  name: "timerangepicker of hours with lazily loaded activity dots",
 };
