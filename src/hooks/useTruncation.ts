@@ -1,13 +1,13 @@
 import { useLayoutEffect, useState, useCallback, useRef } from "react";
 
-export type UseTruncationOptions = {
+type UseTruncationOptions = {
   /** Whether truncation check is enabled (default: true). */
   enabled?: boolean;
   /** Additional dependencies to trigger recalculation (e.g. text content change). */
   deps?: unknown[];
 };
 
-export type UseTruncationResult = {
+type UseTruncationResult = {
   isTruncated: boolean;
   targetRef: (node: HTMLElement | null) => void;
   element: HTMLElement | null;
