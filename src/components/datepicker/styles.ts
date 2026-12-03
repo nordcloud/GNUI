@@ -128,6 +128,28 @@ export const mainCss = css`
     font-weight: bold;
   }
 
+  .rdp-month {
+    position: relative;
+  }
+
+  .rdp-table {
+    transition: opacity 0.2s;
+  }
+
+  .rdp-loading .rdp-table {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .rdp-loading_spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
   .rdp-nav {
     white-space: nowrap;
   }
@@ -257,6 +279,29 @@ export const mainCss = css`
 
   .rdp-day_today:not(.rdp-day_outside) {
     font-weight: bold;
+  }
+
+  .rdp-day_hasActivity {
+    position: relative;
+  }
+
+  .rdp-day_hasActivity::after {
+    content: "";
+    position: absolute;
+    bottom: ${theme.spacing.spacing01};
+    left: 50%;
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 100%;
+    background-color: ${theme.color.support.blue};
+    transform: translateX(-50%);
+  }
+
+  .rdp-day_hasActivity.rdp-day_selected::after,
+  .rdp-day_hasActivity:hover:not([disabled])::after,
+  .rdp-day_hasActivity:focus:not([disabled])::after,
+  .rdp-day_hasActivity:active:not([disabled])::after {
+    background-color: ${theme.colors.lights[0]};
   }
 
   .rdp-day_selected:not([disabled]),
