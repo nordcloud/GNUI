@@ -106,14 +106,14 @@ export function DateHourPicker({
     onClickAway: closeCalendar,
   });
 
-  useEffect(() => {
+  const handleToggleCalendar = () => {
     // The calendar is remounted on every open and starts on the month of the
     // selected date; DayPicker does not report that month itself.
-    if (isCalendarActive) {
+    if (!isCalendarActive) {
       onMonthChange?.(startOfMonth(selectedDate));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- Report only when the calendar opens
-  }, [isCalendarActive]);
+    toggleCalendar();
+  };
 
   useEffect(() => {
     // weekCounts is updated async after week change
@@ -237,9 +237,12 @@ export function DateHourPicker({
           <IconButton
             severity="medium"
             icon="calendar"
-            onClick={toggleCalendar}
+            onClick={handleToggleCalendar}
           />
-          <Datepicker className="daypicker-panel">
+          <Datepicker
+            className="daypicker-panel"
+            aria-busy={daysWithActivityLoading}
+          >
             <When condition={isCalendarActive}>
               <ActivityLoadingContext.Provider value={daysWithActivityLoading}>
                 <DayPicker

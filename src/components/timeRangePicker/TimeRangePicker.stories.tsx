@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
-import {
-  addDays,
-  addMonths,
-  getDaysInMonth,
-  previousMonday,
-  subMonths,
-} from "date-fns";
+import { addDays, getDaysInMonth, previousMonday } from "date-fns";
 import { Spacer } from "../spacer";
 import { getDefaultInitTimeRange } from "./components/utils";
 import { TimeRangePicker } from "./TimeRangePicker";
@@ -250,13 +244,10 @@ function TimerangepickerOfHoursWithLazilyLoadedActivityDotsComponent() {
     });
   }, []);
 
-  // Load the shown month first, then prefetch +/- 1 month in the background
   const showMonth = useCallback(
     (month: Date) => {
       setVisibleMonth(month);
       loadMonth(month);
-      loadMonth(addMonths(month, 1));
-      loadMonth(subMonths(month, 1));
     },
     [loadMonth]
   );

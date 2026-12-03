@@ -73,4 +73,7 @@ Open the calendar icon to see dots for `daysWithActivity`.
 
 - Call your API from `onMonthChange` and merge the result of each month into one `daysWithActivity` array.
 - Set `daysWithActivityLoading` to `true` only while the shown month is loading. The calendar is dimmed and day selection is blocked until it is `false`.
+- To improve user experience, you can load more than one month at a time, for example the shown month and +/- 1 month around it.
 - Build dates in local time (`new Date(year, month, day)`), not from UTC strings, so the dot does not land on a neighbouring day.
+
+<Canvas of={TimeRangePickerStories.TimerangepickerOfHoursWithLazilyLoadedActivityDots} />
