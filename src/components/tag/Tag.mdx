@@ -1,12 +1,15 @@
 import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { Spacer } from "../spacer";
 import * as TagStories from "./Tag.stories";
 
 <Meta of={TagStories} />
 
 # Tag
 
-- `color`: `string` – _optional_, Default Tag background color is `theme.colors.lights[2]` [list of available colors](?path=/docs/foundation-styleguide--colors)
-- `colorText`: `string` – _optional_, Default Tag text color is `theme.colors.primary` [list of available colors](?path=/docs/foundation-styleguide--colors)
+> To show a collection of tags that limits how many are visible, use [`TagGroup`](?path=/docs/components-tag--docs#taggroup).
+
+- `color`: `string` – _optional_, Default Tag background color is `theme.color.interactive.secondary` (grey) [list of available colors](?path=/docs/foundation-styleguide--colors)
+- `colorText`: `string` – _optional_, Text color. Without `color` the text inherits the color of its parent. With `color` it is `theme.color.text.text04` (white in the light theme) [list of available colors](?path=/docs/foundation-styleguide--colors)
 - `text`: `string` — _optional_, Tag content
 - `icon`: `string` — optional, icon to be placed inside the tag [list of available icons](?path=/docs/components-svgicon--ui)
 - `onClick`: `function` — _optional_
@@ -15,14 +18,53 @@ import * as TagStories from "./Tag.stories";
 
 <Canvas of={TagStories.TagDefault} />
 
+## Text color
+
+> Without `color` the tag is grey and its text inherits the color of the parent. With `color` the text is `text04` (white in the light theme). Use `colorText` to change it. `color` accepts the theme names listed below or any valid CSS color string (for example `#d4380d`). With a CSS color the text is also white, so check the contrast. For a grey tag with dark text, do not pass `color`.
+
 ## Colored Tag with close button
 
-> `color` props can be used in two ways: as an action colors build with `theme` (`accent`, `danger`, `success`, `warning`, `notification`, `primary` "red", `redInverse`, `pink`, `purple`, `indigo`, `blue`, `blueInverse`, `grey`, `greyInverse`, `cyan`, `teal`, `green`, `greenInverse`, `lightGreen`, `yellow`, `orange`,`orangeInverse`)
+> `color` can be used in two ways: as a theme color name or as a CSS color string. Theme color names: `accent`, `danger`, `success`, `warning`, `notification`, `primary` "red", `redInverse`, `pink`, `purple`, `indigo`, `blue`, `blueInverse`, `grey`, `greyInverse`, `cyan`, `teal`, `green`, `greenInverse`, `lightGreen`, `yellow`, `orange`, `orangeInverse`.
 
 <Canvas of={TagStories.CloseButton} />
 
 ## Colored Tag with icons
 
-> By default, if you use custom colors text color will be `snowWhite` you can change text color using additional props `textColor`
-
 <Canvas of={TagStories.TagWithIcon} />
+
+## TagGroup
+
+> See [Overflow & Text Truncation](?path=/docs/patterns-overflowtruncation--docs) for examples and requirements.
+
+<Spacer height="2.5rem" />
+
+### TagGroup properties
+
+|    properties | required | type                   | description                                                                             |
+| ------------: | :------: | :--------------------- | :-------------------------------------------------------------------------------------- |
+|      children |   true   | <code>ReactNode</code> | Collection of `Tag` elements                                                            |
+|      maxCount |  false   | number                 | Maximum number of visible tags before collapsing, default `3`                           |
+|           gap |  false   | string                 | Gap between tags, the margin of `Tag` is added to it. Default `theme.spacing.spacing01` |
+|        nowrap |  false   | boolean                | Keeps all tags on one line, for table cells. Default `false`                            |
+| tooltipZIndex |  false   | number                 | z-index of the tooltip with the hidden tags, default `theme.zindex.sticky`              |
+|     className |  false   | string                 | Class name of the wrapper, for example for `styled(TagGroup)`                           |
+
+> Pass `Tag` elements as direct children. A fragment counts as one child, so `maxCount` does not apply to the tags inside it.
+
+<Spacer height="2.5rem" />
+
+### Default
+
+> Shows the first 3 tags. The other 3 are listed in the tooltip of the `+3` tag. Hover over it to see them.
+
+<Canvas of={TagStories.TagGroupDefault} />
+
+### All tags visible
+
+> When the number of tags is not greater than `maxCount`, no `+N` tag is shown.
+
+<Canvas of={TagStories.TagGroupAllTagsVisible} />
+
+### In a table cell
+
+> Set `nowrap` so the tags stay on one line and every row keeps the same height.

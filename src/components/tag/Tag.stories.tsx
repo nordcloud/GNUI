@@ -1,4 +1,5 @@
 import { Meta, StoryObj } from "@storybook/react-vite";
+import { TagGroup } from "../tagGroup";
 import { Tag } from "./Tag";
 
 const meta: Meta = {
@@ -89,4 +90,35 @@ export const TagWithIcon: StoryObj = {
     </>
   ),
   name: "tag with icon",
+};
+
+const roles = [
+  "Administrator",
+  "BillingManager",
+  "SecurityAuditor",
+  "DevOpsEngineer",
+  "ComplianceOfficer",
+  "ReadOnlyViewer",
+];
+
+export const TagGroupDefault: StoryObj = {
+  render: () => (
+    <TagGroup>
+      {roles.map((role) => (
+        <Tag key={role} text={role} />
+      ))}
+    </TagGroup>
+  ),
+  name: "tag group",
+};
+
+export const TagGroupAllTagsVisible: StoryObj = {
+  render: () => (
+    <TagGroup maxCount={10}>
+      {roles.map((role) => (
+        <Tag key={role} text={role} color="success" />
+      ))}
+    </TagGroup>
+  ),
+  name: "tag group, all tags visible",
 };

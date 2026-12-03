@@ -1,0 +1,40 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { Spacer } from "../spacer";
+import * as TruncatedTextStories from "./TruncatedText.stories";
+
+<Meta of={TruncatedTextStories} />
+
+# TruncatedText
+
+> See [Overflow & Text Truncation](?path=/docs/patterns-overflowtruncation--docs) for examples and requirements.
+
+<Spacer height="2.5rem" />
+
+#### TruncatedText properties
+
+|    properties | required | type                                                      | description                                                 |
+| ------------: | :------: | :-------------------------------------------------------- | :---------------------------------------------------------- |
+|      children |   true   | string                                                    | Text to display                                             |
+|      position |  false   | <code>start</code>, <code>end</code>, <code>center</code> | Side of the text the tooltip is aligned to, default `start` |
+| tooltipZIndex |  false   | number                                                    | z-index of the tooltip, default `theme.zindex.sticky`       |
+|          href |  false   | string                                                    | Renders the text as a plain `<a>` link                      |
+|       onClick |  false   | function                                                  | Click handler of the link, used together with `href`        |
+|            as |  false   | React.ElementType                                         | Element used for the text line, default `div`               |
+|     className |  false   | string                                                    | Class name of the outer wrapper                             |
+
+> - The parent must have a width that does not depend on the text, otherwise the text is not cut. See [Requirements](?path=/docs/patterns-overflowtruncation--docs#requirements).
+> - The tooltip opens on pointer hover only. It does not open on keyboard focus.
+
+<Spacer height="2.5rem" />
+
+## Default
+
+> Text that does not fit is cut with an ellipsis, and the full text is shown in a tooltip on hover.
+
+<Canvas of={TruncatedTextStories.Basic} />
+
+## With Link
+
+> `href` renders the text as a plain `<a>`.
+
+<Canvas of={TruncatedTextStories.WithLink} />
