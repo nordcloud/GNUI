@@ -74,8 +74,11 @@ export function TagGroup({
   }, [children]);
 
   const totalCount = childArray.length;
+  const limit = Number.isFinite(maxCount)
+    ? Math.max(0, Math.floor(maxCount))
+    : 0;
 
-  if (totalCount <= maxCount) {
+  if (totalCount <= limit) {
     return (
       <GroupContainer $gap={gap} $nowrap={nowrap} {...rest}>
         {childArray}
@@ -83,8 +86,8 @@ export function TagGroup({
     );
   }
 
-  const visibleTags = childArray.slice(0, maxCount);
-  const hiddenTags = childArray.slice(maxCount);
+  const visibleTags = childArray.slice(0, limit);
+  const hiddenTags = childArray.slice(limit);
   const overflowCount = hiddenTags.length;
 
   return (
@@ -95,7 +98,13 @@ export function TagGroup({
         position="start"
         zIndex={tooltipZIndex}
       >
-        <div>
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label={`${overflowCount} more ${
+            overflowCount === 1 ? "tag" : "tags"
+          }`}
+        >
           <Tag text={`+${overflowCount}`} />
         </div>
       </ExtendedTooltip>

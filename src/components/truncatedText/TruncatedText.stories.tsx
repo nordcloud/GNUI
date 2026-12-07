@@ -28,3 +28,14 @@ export const WithLink: StoryObj = {
   ),
   name: "link",
 };
+
+export const UnbrokenString: StoryObj = {
+  render: () => (
+    <div style={{ width: "12rem" }}>
+      <TruncatedText>
+        https://example.com/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      </TruncatedText>
+    </div>
+  ),
+  name: "unbroken string",
+};

@@ -69,24 +69,17 @@ export function ExtendedTooltip({
 
   useEvent({ name: "scroll", handler: handleScroll });
 
-  // The listener is attached for the whole lifetime of the component and reads
-  // the open state from a ref, so it can't miss an Escape pressed right after
-  // the tooltip appears (before a passive effect would re-attach the handler).
-  const isHoveredRef = React.useRef(isHovered);
-  isHoveredRef.current = isHovered;
-
-  const handleKeyDown = (event?: Event) => {
-    if (
-      isHoveredRef.current &&
-      event instanceof KeyboardEvent &&
-      event.key === "Escape"
-    ) {
-      updateIsHovered(false, 0);
-    }
-  };
+  const handleKeyDown = React.useCallback(
+    (event?: Event) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape") {
+        updateIsHovered(false, 0);
+      }
+    },
+    [updateIsHovered]
+  );
 
   // Esc dismisses an open tooltip without moving focus.
-  useEvent({ name: "keydown", handler: handleKeyDown });
+  useEvent({ name: "keydown", handler: isHovered ? handleKeyDown : null });
 
   React.useEffect(() => {
     return () => {
@@ -229,6 +222,7 @@ const StyledTooltip = styled.div<StyledTooltipProps>`
   position: fixed;
   min-width: 0;
   max-width: 16rem;
+  overflow-wrap: anywhere;
   font-size: ${theme.fontSizes.sm};
   line-height: 1rem;
   padding: ${theme.spacing.spacing02};

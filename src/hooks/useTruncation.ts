@@ -1,17 +1,12 @@
-import { useLayoutEffect, useState, useCallback, useRef } from "react";
+import { useLayoutEffect, useState, useCallback } from "react";
 
 type UseTruncationOptions = {
-  /** Whether truncation check is enabled (default: true). */
-  enabled?: boolean;
-  /** Additional dependencies to trigger recalculation (e.g. text content change). */
-  deps?: unknown[];
+  key?: unknown;
 };
 
 type UseTruncationResult = {
   isTruncated: boolean;
   targetRef: (node: HTMLElement | null) => void;
-  element: HTMLElement | null;
-  checkTruncation: () => void;
 };
 
 /**
@@ -19,28 +14,26 @@ type UseTruncationResult = {
  * (`scrollWidth > clientWidth`). Recalculates when the element is resized.
  */
 export function useTruncation({
-  enabled = true,
-  deps = [],
+  key,
 }: UseTruncationOptions = {}): UseTruncationResult {
   const [element, setElement] = useState<HTMLElement | null>(null);
   const [isTruncated, setIsTruncated] = useState(false);
-  const resizeObserverRef = useRef<ResizeObserver | null>(null);
 
   const targetRef = useCallback((node: HTMLElement | null) => {
     setElement(node);
   }, []);
 
   const checkTruncation = useCallback(() => {
-    if (!element || !enabled) {
+    if (!element) {
       setIsTruncated(false);
       return;
     }
 
     setIsTruncated(element.scrollWidth > element.clientWidth);
-  }, [element, enabled]);
+  }, [element]);
 
   useLayoutEffect(() => {
-    if (!element || !enabled) {
+    if (!element) {
       setIsTruncated(false);
       return;
     }
@@ -52,21 +45,15 @@ export function useTruncation({
         checkTruncation();
       });
       observer.observe(element);
-      resizeObserverRef.current = observer;
 
       return () => {
         observer.disconnect();
-        resizeObserverRef.current = null;
       };
     }
-    // `deps` is a caller-provided list that intentionally re-triggers the check.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [element, enabled, checkTruncation, ...deps]);
+  }, [element, key, checkTruncation]);
 
   return {
     isTruncated,
     targetRef,
-    element,
-    checkTruncation,
   };
 }

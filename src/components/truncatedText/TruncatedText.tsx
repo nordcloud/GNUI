@@ -49,7 +49,7 @@ export function TruncatedText({
   onClick,
 }: TruncatedTextProps) {
   const { isTruncated, targetRef } = useTruncation({
-    deps: [children],
+    key: children,
   });
 
   const content = href ? (
@@ -67,7 +67,11 @@ export function TruncatedText({
         position={position}
         zIndex={tooltipZIndex}
       >
-        <Line ref={targetRef} as={as}>
+        <Line
+          ref={targetRef}
+          as={as}
+          tabIndex={isTruncated && !href ? 0 : undefined}
+        >
           {content}
         </Line>
       </ExtendedTooltip>

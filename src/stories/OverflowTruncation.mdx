@@ -35,7 +35,7 @@ import * as TruncationStories from "./OverflowTruncation.stories";
 
 ### TruncatedText
 
-The tooltip opens on pointer hover only and only when the text is actually cut. The text is cut only when its parent has a width that does not depend on the text.
+The tooltip opens on pointer hover and on keyboard focus, and only when the text is actually cut. The text is cut only when its parent has a width that does not depend on the text.
 
 - **Flex row:** `TruncatedText` itself can shrink. If you wrap it in another flex item, give that wrapper `min-width: 0`, otherwise it never shrinks below the text width.
 - **Table with `table-layout: fixed`:** set the width of the other columns, as in the example below. In an auto layout the column grows with the text and nothing is cut.
