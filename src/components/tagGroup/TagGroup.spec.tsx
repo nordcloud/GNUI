@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { Tag } from "../tag";
 import { TagGroup } from "./TagGroup";
@@ -27,7 +28,9 @@ describe("tagGroup", () => {
       </TagGroup>
     );
 
-    expect(screen.getByLabelText("3 more tags")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show 3 more tags" })
+    ).toBeInTheDocument();
   });
 
   it("normalizes negative and fractional maxCount values", () => {
@@ -39,7 +42,9 @@ describe("tagGroup", () => {
       </TagGroup>
     );
 
-    expect(screen.getByLabelText("3 more tags")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show 3 more tags" })
+    ).toBeInTheDocument();
 
     rerender(
       <TagGroup maxCount={1.8}>
@@ -49,7 +54,9 @@ describe("tagGroup", () => {
       </TagGroup>
     );
 
-    expect(screen.getByLabelText("2 more tags")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show 2 more tags" })
+    ).toBeInTheDocument();
   });
 
   it("counts a Fragment as one child", () => {
@@ -63,6 +70,68 @@ describe("tagGroup", () => {
       </TagGroup>
     );
 
-    expect(screen.getByLabelText("1 more tag")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Show 1 more tag" })
+    ).toBeInTheDocument();
+  });
+
+  it("opens the hidden tags by keyboard and closes on Escape", () => {
+    render(
+      <TagGroup maxCount={1}>
+        {tags.map((tag) => (
+          <Tag key={tag} text={tag} />
+        ))}
+      </TagGroup>
+    );
+
+    const trigger = screen.getByRole("button", { name: "Show 2 more tags" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("region", { name: "2 additional tags" })
+    ).not.toBeInTheDocument();
+
+    trigger.focus();
+    userEvent.keyboard("{Enter}");
+
+    const list = screen.getByRole("region", { name: "2 additional tags" });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(trigger).toHaveAttribute("aria-controls", list.id);
+    expect(list).toHaveTextContent("Two");
+    expect(list).toHaveTextContent("Three");
+    expect(list).toHaveStyle({ maxHeight: "15rem", overflowY: "auto" });
+
+    list.focus();
+    userEvent.keyboard("{Escape}");
+    expect(
+      screen.queryByRole("region", { name: "2 additional tags" })
+    ).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("shows all 20 tags in the scrollable popover", () => {
+    const manyTags = Array.from(
+      { length: 20 },
+      (_, index) => `Tag ${index + 1}`
+    );
+    manyTags[19] =
+      "GlobalInfrastructureSecurityAdministratorWithCrossRegionPermissions";
+    render(
+      <TagGroup maxCount={3}>
+        {manyTags.map((tag) => (
+          <Tag key={tag} text={tag} />
+        ))}
+      </TagGroup>
+    );
+
+    userEvent.click(screen.getByRole("button", { name: "Show 17 more tags" }));
+
+    const list = screen.getByRole("region", { name: "17 additional tags" });
+    expect(list).toHaveTextContent("Tag 4");
+    expect(list).toHaveTextContent(manyTags[19]);
+    expect(screen.getByText(manyTags[19])).toHaveStyle({
+      whiteSpace: "normal",
+      overflowWrap: "anywhere",
+    });
   });
 });

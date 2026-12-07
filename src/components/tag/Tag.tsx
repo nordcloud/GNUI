@@ -4,6 +4,7 @@ import { space } from "styled-system";
 import theme from "../../theme";
 import { SingleColors, ThemeColors } from "../../theme/config";
 import { SVGIcon, SVGIconProps } from "../svgicon";
+import { tagBaseStyles, tagTextSpacing } from "./tagStyles";
 import { checkColor } from "./utils";
 
 type TagProps = {
@@ -18,15 +19,9 @@ type TagProps = {
 };
 
 export const StyledTag = styled.div<TagProps>`
-  display: flex;
+  ${tagBaseStyles};
+
   float: left;
-  align-items: center;
-  padding: 0;
-  font-size: ${theme.fontSizes.sm};
-  line-height: 1.5rem;
-  background: ${theme.color.interactive.secondary};
-  border-radius: ${theme.radius.xxl};
-  margin: 0 4px 4px 0;
 
   .tag-icon,
   .tag-close-button {
@@ -38,7 +33,7 @@ export const StyledTag = styled.div<TagProps>`
   }
 
   .tag-text {
-    margin: 0 ${theme.spacing.spacing03};
+    ${tagTextSpacing};
   }
 
   .tag-icon {
@@ -58,11 +53,6 @@ export const StyledTag = styled.div<TagProps>`
   }
 
   &:hover {
-    background: ${theme.color.interactive.secondaryHover};
-    cursor: pointer;
-  }
-  &:active {
-    background: ${theme.color.interactive.secondaryActive};
     cursor: pointer;
   }
 

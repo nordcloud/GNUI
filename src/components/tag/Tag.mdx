@@ -40,24 +40,30 @@ import * as TagStories from "./Tag.stories";
 
 ### TagGroup properties
 
-|    properties | required | type                   | description                                                                             |
-| ------------: | :------: | :--------------------- | :-------------------------------------------------------------------------------------- |
-|      children |   true   | <code>ReactNode</code> | Collection of `Tag` elements                                                            |
-|      maxCount |  false   | number                 | Maximum number of visible tags before collapsing, default `3`                           |
-|           gap |  false   | string                 | Gap between tags, the margin of `Tag` is added to it. Default `theme.spacing.spacing01` |
-|        nowrap |  false   | boolean                | Keeps all tags on one line, for table cells. Default `false`                            |
-| tooltipZIndex |  false   | number                 | z-index of the tooltip with the hidden tags, default `theme.zindex.sticky`              |
-|     className |  false   | string                 | Class name of the wrapper, for example for `styled(TagGroup)`                           |
+|    properties | required | type                   | description                                                                  |
+| ------------: | :------: | :--------------------- | :--------------------------------------------------------------------------- |
+|      children |   true   | <code>ReactNode</code> | Collection of `Tag` elements                                                 |
+|      maxCount |  false   | number                 | Maximum number of visible tags before collapsing, default `3`                |
+|           gap |  false   | string                 | Additional gap between tags; the margin of `Tag` is added to it. Default `0` |
+|        nowrap |  false   | boolean                | Keeps all tags on one line, for table cells. Default `false`                 |
+| popoverZIndex |  false   | number                 | z-index of the popover with the hidden tags, default `theme.zindex.sticky`   |
+|     className |  false   | string                 | Class name of the wrapper, for example for `styled(TagGroup)`                |
 
-> Pass `Tag` elements as direct children. A fragment counts as one child, so `maxCount` does not apply to the tags inside it.
+> Pass `Tag` elements as direct children. A fragment counts as one child, so `maxCount` does not apply to the tags inside it. Click or keyboard-activate `+N` to open a popover with the hidden tags. Long lists scroll within the popover.
 
 <Spacer height="2.5rem" />
 
 ### Default
 
-> Shows the first 3 tags. The other 3 are listed in the tooltip of the `+3` tag. Hover over it to see them.
+> Shows the first 3 tags. Click the `+3` tag to see the other 3 in a popover.
 
 <Canvas of={TagStories.TagGroupDefault} />
+
+### Many tags
+
+> The popover has a maximum height and scrolls when the hidden tag list is long.
+
+<Canvas of={TagStories.TagGroupManyTags} />
 
 ### All tags visible
 

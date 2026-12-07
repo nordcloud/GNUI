@@ -46,7 +46,7 @@ The tooltip opens on pointer hover and on keyboard focus, and only when the text
 
 ### TagGroup
 
-The component does not measure the container, so make the column wide enough for `maxCount` tags. The tooltip of the `+N` tag lists the hidden tags.
+The component does not measure the container, so make the column wide enough for `maxCount` tags. Click or keyboard-activate `+N` to open a popover listing the hidden tags. Long lists scroll inside the popover.
 
 - **maxCount:** the default is 3. Use fewer in narrow columns, check the width on the longest real tags, and use the same `maxCount` for the same entity everywhere.
 - **Table cell:** set `nowrap` so the tags stay on one line and the row keeps its height.
@@ -64,7 +64,7 @@ The component does not measure the container, so make the column wide enough for
 
 ### Tag collections
 
-> Move the slider to change `maxCount`. Tags beyond it are collapsed into the `+N` tag. Each tag has its own tooltip with the region status.
+> Move the slider to change `maxCount`. Tags beyond it are collapsed into the `+N` tag. Click `+N` to see the hidden tags; each tag has its own tooltip with the region status.
 
 <Canvas of={TruncationStories.TagCollectionOverflow} />
 

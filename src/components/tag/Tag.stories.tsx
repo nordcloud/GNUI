@@ -122,3 +122,37 @@ export const TagGroupAllTagsVisible: StoryObj = {
   ),
   name: "tag group, all tags visible",
 };
+
+const manyRoles = [
+  "Administrator",
+  "Billing Manager",
+  "Security Auditor",
+  "DevOps Engineer",
+  "Compliance Officer",
+  "Read Only Viewer",
+  "Project Owner",
+  "Release Manager",
+  "Support Agent",
+  "Data Analyst",
+  "Network Operator",
+  "Incident Manager",
+  "Cloud Engineer",
+  "Database Admin",
+  "Cost Manager",
+  "Report Reader",
+  "Policy Editor",
+  "Service Owner",
+  "Workspace Admin",
+  "Identity Admin",
+];
+
+export const TagGroupManyTags: StoryObj = {
+  render: () => (
+    <TagGroup maxCount={3}>
+      {manyRoles.map((role) => (
+        <Tag key={role} text={role} />
+      ))}
+    </TagGroup>
+  ),
+  name: "tag group with many tags",
+};

@@ -51,10 +51,12 @@ const isPopoverShown = (
 
 test("shows on hover", () => {
   isPopoverShown();
+  expect(screen.getByText(TEST_LABEL)).toBeInTheDocument();
 });
 
 test("shows on click", () => {
   isPopoverShown("click");
+  expect(screen.getByText(TEST_LABEL)).toBeInTheDocument();
 });
 
 test("hides on hover outside", () => {
@@ -67,4 +69,11 @@ test("hides on click outside", () => {
   isPopoverShown("click", "click");
   userEvent.click(document.body);
   expect(screen.queryByText(TEST_LABEL)).not.toBeInTheDocument();
+});
+
+test("hides on Escape", () => {
+  const { button } = isPopoverShown("click");
+  userEvent.keyboard("{Escape}");
+  expect(screen.queryByText(TEST_LABEL)).not.toBeInTheDocument();
+  expect(button).toHaveFocus();
 });

@@ -1,8 +1,10 @@
 import * as React from "react";
 import styled from "styled-components";
 import theme from "../../theme";
-import { ExtendedTooltip } from "../extendedTooltip";
-import { Tag } from "../tag";
+import { Box } from "../box";
+import { Button } from "../button";
+import { ExtendedPopover } from "../extendedPopover";
+import { tagBaseStyles, tagTextSpacing } from "../tag/tagStyles";
 
 export type TagGroupProps = Omit<
   React.HTMLAttributes<HTMLDivElement>,
@@ -11,12 +13,12 @@ export type TagGroupProps = Omit<
   children: React.ReactNode;
   /** Maximum number of tags to display before collapsing into +N badge (default: 3). */
   maxCount?: number;
-  /** Optional custom gap between tags. */
+  /** Optional additional gap between tags. */
   gap?: string;
   /** Keeps all tags on one line. Use in table cells to keep row heights equal. */
   nowrap?: boolean;
-  /** Custom z-index of the tooltip with the hidden tags. */
-  tooltipZIndex?: number;
+  /** Custom z-index of the popover with the hidden tags. */
+  popoverZIndex?: number;
 };
 
 const GroupContainer = styled.div<{ $gap: string; $nowrap: boolean }>`
@@ -28,7 +30,7 @@ const GroupContainer = styled.div<{ $gap: string; $nowrap: boolean }>`
   gap: ${({ $gap }) => $gap};
   max-width: 100%;
 
-  /* Tag text is never cut or wrapped, so tags must not shrink. */
+  /* Tags in the group should not shrink. */
   > * {
     flex-shrink: 0;
   }
@@ -38,37 +40,63 @@ const GroupContainer = styled.div<{ $gap: string; $nowrap: boolean }>`
   }
 `;
 
-/* The tooltip text is white. Tags without a color inherit it, so reset it. */
 const OverflowList = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   max-height: 15rem;
   overflow-y: auto;
-  color: ${theme.color.text.text01};
 
-  /* Tag text is never cut or wrapped, so tags must not shrink. */
+  /* Long tag labels can wrap inside the bounded popover. */
   > * {
-    flex-shrink: 0;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .tag-text {
-    white-space: nowrap;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+`;
+
+const PopoverSurface = styled(Box)`
+  max-width: min(20rem, calc(100vw - 2rem));
+`;
+
+const OverflowTrigger = styled(Button)`
+  ${tagBaseStyles};
+
+  span {
+    padding: 0;
+    ${tagTextSpacing};
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${theme.color.border.focus};
+    outline-offset: 2px;
+  }
+
+  &[aria-expanded="true"] {
+    background: ${theme.color.interactive.secondaryHover};
   }
 `;
 
 /**
  * Shows up to `maxCount` tags. The rest are collapsed into a `+N` tag whose
- * tooltip lists them. Tag text is never truncated.
+ * popover lists them. Tag text is never truncated.
  */
 export function TagGroup({
   children,
   maxCount = 3,
-  gap = theme.spacing.spacing01,
+  gap = "0",
   nowrap = false,
-  tooltipZIndex,
+  popoverZIndex,
   ...rest
 }: TagGroupProps) {
+  const overflowListId = React.useId();
+  const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);
   const childArray = React.useMemo(() => {
     return React.Children.toArray(children).filter(Boolean);
   }, [children]);
@@ -93,21 +121,45 @@ export function TagGroup({
   return (
     <GroupContainer $gap={gap} $nowrap={nowrap} {...rest}>
       {visibleTags}
-      <ExtendedTooltip
-        caption={<OverflowList>{hiddenTags}</OverflowList>}
+      <ExtendedPopover
+        adjustPositionToViewportSize
+        placement="bottom"
         position="start"
-        zIndex={tooltipZIndex}
-      >
-        <div
-          role="button"
-          tabIndex={0}
-          aria-label={`${overflowCount} more ${
-            overflowCount === 1 ? "tag" : "tags"
-          }`}
-        >
-          <Tag text={`+${overflowCount}`} />
-        </div>
-      </ExtendedTooltip>
+        zIndex={popoverZIndex}
+        trigger={
+          <OverflowTrigger
+            type="button"
+            size="sm"
+            severity="low"
+            aria-expanded={isPopoverOpen}
+            aria-controls={overflowListId}
+            aria-label={`Show ${overflowCount} more ${
+              overflowCount === 1 ? "tag" : "tags"
+            }`}
+          >
+            +{overflowCount}
+          </OverflowTrigger>
+        }
+        content={
+          <PopoverSurface
+            innerSpacing="spacing03"
+            shadow="shadow04"
+            radius="md"
+          >
+            <OverflowList
+              id={overflowListId}
+              role="region"
+              tabIndex={0}
+              aria-label={`${overflowCount} additional ${
+                overflowCount === 1 ? "tag" : "tags"
+              }`}
+            >
+              {hiddenTags}
+            </OverflowList>
+          </PopoverSurface>
+        }
+        onOpenChange={setIsPopoverOpen}
+      />
     </GroupContainer>
   );
 }
