@@ -63,6 +63,8 @@ export function ExtendedPopover({
   const contentRef = React.useRef<HTMLDivElement>(null);
 
   const { isOpen, close, open, toggle } = useDisclosure();
+  const isOpenRef = React.useRef(isOpen);
+  isOpenRef.current = isOpen;
   const [contentDimensions, setContentDimensions] =
     React.useState<DOMRect | null>(null);
   const [triggerDimensions, setTriggerDimensions] =
@@ -73,6 +75,11 @@ export function ExtendedPopover({
   );
 
   const closePopover = React.useCallback(() => {
+    if (!isOpenRef.current) {
+      return;
+    }
+
+    isOpenRef.current = false;
     close();
     onOpenChange?.(false);
     setTriggerDimensions(null);

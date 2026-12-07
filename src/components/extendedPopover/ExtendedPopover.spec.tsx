@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { vi } from "vitest";
 import { Button } from "../button";
 import { ExtendedPopover, ExtendedPopoverAction } from "./ExtendedPopover";
 
@@ -76,4 +77,38 @@ test("hides on Escape", () => {
   userEvent.keyboard("{Escape}");
   expect(screen.queryByText(TEST_LABEL)).not.toBeInTheDocument();
   expect(button).toHaveFocus();
+});
+
+test("only notifies when a scroll closes an open popover", async () => {
+  vi.useFakeTimers();
+  try {
+    const onOpenChange = vi.fn();
+    render(
+      <ExtendedPopover
+        triggerOn="click"
+        trigger={<Button type="button">Click Me!</Button>}
+        content={<div>{TEST_LABEL}</div>}
+        onOpenChange={onOpenChange}
+      />
+    );
+
+    fireEvent.scroll(window);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(onOpenChange).not.toHaveBeenCalled();
+
+    userEvent.click(screen.getByRole("button", { name: "Click Me!" }));
+    expect(onOpenChange).toHaveBeenCalledTimes(1);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+
+    fireEvent.scroll(window);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(100);
+    });
+    expect(onOpenChange).toHaveBeenCalledTimes(2);
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  } finally {
+    vi.useRealTimers();
+  }
 });

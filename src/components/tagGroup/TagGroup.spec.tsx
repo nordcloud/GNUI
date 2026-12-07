@@ -99,14 +99,31 @@ describe("tagGroup", () => {
     expect(list).toHaveTextContent("Two");
     expect(list).toHaveTextContent("Three");
     expect(list).toHaveStyle({ maxHeight: "15rem", overflowY: "auto" });
-
-    list.focus();
+    expect(list).toHaveFocus();
     userEvent.keyboard("{Escape}");
     expect(
       screen.queryByRole("region", { name: "2 additional tags" })
     ).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps focus on the trigger when the popover opens by pointer", () => {
+    render(
+      <TagGroup maxCount={1}>
+        {tags.map((tag) => (
+          <Tag key={tag} text={tag} />
+        ))}
+      </TagGroup>
+    );
+
+    const trigger = screen.getByRole("button", { name: "Show 2 more tags" });
+    userEvent.click(trigger);
+
+    expect(
+      screen.getByRole("region", { name: "2 additional tags" })
+    ).toBeInTheDocument();
+    expect(trigger).toHaveFocus();
   });
 
   it("shows all 20 tags in the scrollable popover", () => {

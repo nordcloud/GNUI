@@ -97,6 +97,17 @@ export function TagGroup({
 }: TagGroupProps) {
   const overflowListId = React.useId();
   const [isPopoverOpen, setIsPopoverOpen] = React.useState(false);
+  const overflowListRef = React.useRef<HTMLDivElement>(null);
+  const focusOverflowListOnOpenRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (isPopoverOpen && focusOverflowListOnOpenRef.current) {
+      overflowListRef.current?.focus();
+    }
+
+    focusOverflowListOnOpenRef.current = false;
+  }, [isPopoverOpen]);
+
   const childArray = React.useMemo(() => {
     return React.Children.toArray(children).filter(Boolean);
   }, [children]);
@@ -136,6 +147,9 @@ export function TagGroup({
             aria-label={`Show ${overflowCount} more ${
               overflowCount === 1 ? "tag" : "tags"
             }`}
+            onClickCapture={(event: React.MouseEvent<HTMLButtonElement>) => {
+              focusOverflowListOnOpenRef.current = event.detail === 0;
+            }}
           >
             +{overflowCount}
           </OverflowTrigger>
@@ -147,6 +161,7 @@ export function TagGroup({
             radius="md"
           >
             <OverflowList
+              ref={overflowListRef}
               id={overflowListId}
               role="region"
               tabIndex={0}
