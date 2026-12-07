@@ -8,6 +8,7 @@ type Props = {
   dateOptions: DateOption[];
   disabledDays: Matcher[];
   loading: boolean;
+  dateFormat?: string;
   selectedDate: Date;
   onSelect: (date: Date) => void;
 };
@@ -17,6 +18,7 @@ export function DateSelector({
   selectedDate,
   disabledDays,
   loading,
+  dateFormat,
   onSelect,
 }: Props) {
   return (
@@ -32,7 +34,11 @@ export function DateSelector({
               isActive={dateOption.id === selectedDate.toDateString()}
               disabled={isMatch(date, disabledDays) || loading}
               labelText={
-                <DateOptionLabel dateOption={dateOption} loading={loading} />
+                <DateOptionLabel
+                  dateOption={dateOption}
+                  loading={loading}
+                  dateFormat={dateFormat}
+                />
               }
               onClick={() => onSelect(date)}
             />

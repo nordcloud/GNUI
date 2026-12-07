@@ -20,11 +20,12 @@ import {
 import { DatesPickerProps } from "../types";
 import { getDate, getDateWithDays, getTimeRangeDate } from "../utils";
 
-const dateFormat = "dd MMM yyyy";
+const defaultDateFormat = "dd MMM yyyy";
 
 export function DatesPicker({
   initTimeRange,
   disabledDays,
+  dateFormat = defaultDateFormat,
   onChange,
 }: DatesPickerProps) {
   const [selectedDate, setSelectedDate] = useState<Date>(
