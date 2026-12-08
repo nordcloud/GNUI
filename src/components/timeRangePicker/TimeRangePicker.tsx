@@ -14,6 +14,7 @@ export function TimeRangePicker({
   weekCounts,
   countsLoading = false,
   disabledDays,
+  dateFormat,
   daysWithActivity,
   daysWithActivityLoading = false,
   keepSelectedWeekday = false,
@@ -26,6 +27,7 @@ export function TimeRangePicker({
       <DatesPicker
         initTimeRange={initTimeRange}
         disabledDays={disabledDays}
+        dateFormat={dateFormat}
         onChange={onChange}
       />
     );
@@ -36,6 +38,7 @@ export function TimeRangePicker({
       weekCounts={weekCounts}
       countsLoading={countsLoading}
       disabledDays={disabledDays}
+      dateFormat={dateFormat}
       daysWithActivity={daysWithActivity}
       daysWithActivityLoading={daysWithActivityLoading}
       keepSelectedWeekday={keepSelectedWeekday}

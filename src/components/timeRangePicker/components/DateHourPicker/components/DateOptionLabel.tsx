@@ -13,9 +13,10 @@ import { CountBarWrapper, CountBar } from "./styles";
 type Props = {
   dateOption: DateOption;
   loading: boolean;
+  dateFormat?: string;
 };
 
-export function DateOptionLabel({ dateOption, loading }: Props) {
+export function DateOptionLabel({ dateOption, loading, dateFormat }: Props) {
   const hasCounts = dateOption.counts !== undefined;
 
   return (
@@ -27,7 +28,7 @@ export function DateOptionLabel({ dateOption, loading }: Props) {
       <div>
         <header>{dateOption.weekday}</header>
         <time className="date-value" dateTime={dateOption.id}>
-          {getDateString(new Date(dateOption.id))}
+          {getDateString(new Date(dateOption.id), dateFormat)}
         </time>
       </div>
       <When condition={hasCounts}>

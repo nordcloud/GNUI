@@ -8,5 +8,6 @@ export type DailyCount = {
 export type DatesPickerProps = {
   initTimeRange: Interval;
   disabledDays?: Matcher[];
+  dateFormat?: string;
   onChange: (newTimeRange: Interval) => void;
 };

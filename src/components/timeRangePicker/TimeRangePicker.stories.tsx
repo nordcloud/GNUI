@@ -1,13 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  ComponentProps,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import { addDays, getDaysInMonth, previousMonday } from "date-fns";
 import { Spacer } from "../spacer";
 import { getDefaultInitTimeRange } from "./components/utils";
 import { TimeRangePicker } from "./TimeRangePicker";
 
+type TimeRangePickerProps = ComponentProps<typeof TimeRangePicker>;
+
 const meta: Meta<typeof TimeRangePicker> = {
   title: "Forms/TimeRangePicker",
   component: TimeRangePicker,
+  argTypes: {
+    dateFormat: {
+      description:
+        "date-fns format of displayed days, e.g. `dd MMM`, `dd MMM yyyy`, `MM/dd`. Empty = uses browser's locale.",
+      control: "text",
+    },
+  },
 };
 
 export default meta;
@@ -17,7 +32,9 @@ type TimeRangeValue = {
   end: Date | number;
 };
 
-function TimerangepickerOfDaysComponent() {
+function TimerangepickerOfDaysComponent({
+  dateFormat,
+}: Pick<TimeRangePickerProps, "dateFormat">) {
   const initValue = {
     start: new Date(),
     end: new Date(),
@@ -30,6 +47,7 @@ function TimerangepickerOfDaysComponent() {
       <TimeRangePicker
         type="Days"
         initTimeRange={initValue}
+        dateFormat={dateFormat || undefined}
         onChange={(newValue) => setValue(newValue)}
       />
       <Spacer height="20rem" />
@@ -39,17 +57,25 @@ function TimerangepickerOfDaysComponent() {
 }
 
 export const TimerangepickerOfDays: StoryObj<typeof TimeRangePicker> = {
-  render: () => <TimerangepickerOfDaysComponent />,
+  render: (args) => (
+    <TimerangepickerOfDaysComponent dateFormat={args.dateFormat} />
+  ),
   name: "timerangepicker of days",
 };
 
-function TimerangepickerOfHoursComponent() {
+function TimerangepickerOfHoursComponent({
+  dateFormat,
+}: Pick<TimeRangePickerProps, "dateFormat">) {
   const initValue = getDefaultInitTimeRange();
   const [value, setValue] = useState<TimeRangeValue>(initValue);
 
   return (
     <>
-      <TimeRangePicker initTimeRange={initValue} onChange={setValue} />
+      <TimeRangePicker
+        initTimeRange={initValue}
+        dateFormat={dateFormat || undefined}
+        onChange={setValue}
+      />
       <Spacer height="20rem" />
       <div id="result-hours">Current Value:{JSON.stringify(value)}</div>
     </>
@@ -57,7 +83,9 @@ function TimerangepickerOfHoursComponent() {
 }
 
 export const TimerangepickerOfHours: StoryObj<typeof TimeRangePicker> = {
-  render: () => <TimerangepickerOfHoursComponent />,
+  render: (args) => (
+    <TimerangepickerOfHoursComponent dateFormat={args.dateFormat} />
+  ),
   name: "timerangepicker of hours ",
 };
 
@@ -78,6 +106,39 @@ function TimerangepickerOfHoursWithCustomInitComponent() {
     </>
   );
 }
+
+function TimerangepickerOfHoursWithDateFormatComponent({
+  dateFormat,
+}: Pick<TimeRangePickerProps, "dateFormat">) {
+  const initValue = getDefaultInitTimeRange();
+  const [value, setValue] = useState<TimeRangeValue>(initValue);
+
+  return (
+    <>
+      <TimeRangePicker
+        initTimeRange={initValue}
+        dateFormat={dateFormat || undefined}
+        onChange={setValue}
+      />
+      <Spacer height="20rem" />
+      <div id="result-hours-date-format">
+        Current Value:{JSON.stringify(value)}
+      </div>
+    </>
+  );
+}
+
+export const TimerangepickerOfHoursWithDateFormat: StoryObj<
+  typeof TimeRangePicker
+> = {
+  args: { dateFormat: "dd MMM yyyy" },
+  render: (args) => (
+    <TimerangepickerOfHoursWithDateFormatComponent
+      dateFormat={args.dateFormat}
+    />
+  ),
+  name: "timerangepicker of hours with custom date format",
+};
 
 export const TimerangepickerOfHoursWithCustomInit: StoryObj<
   typeof TimeRangePicker

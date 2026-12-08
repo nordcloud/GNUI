@@ -38,7 +38,12 @@ export const getTimeRangeDate = (
   return new Date();
 };
 
-export const getDateString = (date: Date): string => {
+// Without dateFormat the browser locale decides, e.g. en-US - 12/07, en-GB - 07/12:
+export const getDateString = (date: Date, dateFormat?: string): string => {
+  if (dateFormat) {
+    return format(date, dateFormat);
+  }
+
   return date.toLocaleDateString(undefined, {
     day: "2-digit",
     month: "2-digit",
