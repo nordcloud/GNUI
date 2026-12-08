@@ -36,6 +36,8 @@ type Props = {
     | null;
   /** Whether to close/reposition on scroll events. Defaults to true to preserve previous behavior. */
   closeOnScroll?: boolean;
+  /** Called when the popover opens or closes. */
+  onOpenChange?: (isOpen: boolean) => void;
 };
 
 export function ExtendedPopover({
@@ -55,11 +57,14 @@ export function ExtendedPopover({
   zIndex = theme.zindex.sticky,
   scrollTarget,
   closeOnScroll = true,
+  onOpenChange,
 }: Props) {
   const triggerRef = React.useRef<HTMLDivElement>(null);
   const contentRef = React.useRef<HTMLDivElement>(null);
 
   const { isOpen, close, open, toggle } = useDisclosure();
+  const isOpenRef = React.useRef(isOpen);
+  isOpenRef.current = isOpen;
   const [contentDimensions, setContentDimensions] =
     React.useState<DOMRect | null>(null);
   const [triggerDimensions, setTriggerDimensions] =
@@ -69,11 +74,17 @@ export function ExtendedPopover({
     adjustPositionToViewportSize
   );
 
-  function closePopover() {
+  const closePopover = React.useCallback(() => {
+    if (!isOpenRef.current) {
+      return;
+    }
+
+    isOpenRef.current = false;
     close();
+    onOpenChange?.(false);
     setTriggerDimensions(null);
     setContentDimensions(null);
-  }
+  }, [close, onOpenChange]);
 
   React.useEffect(() => {
     if (
@@ -98,7 +109,7 @@ export function ExtendedPopover({
         closePopover();
       }
     },
-    [contentRef, triggerRef, clickOutsideToClose]
+    [contentRef, triggerRef, clickOutsideToClose, closePopover]
   );
 
   useEvent({ name: "click", handler: handleClickOutside, target: document });
@@ -106,13 +117,32 @@ export function ExtendedPopover({
   const handleScroll = throttle(
     React.useCallback(() => {
       closePopover();
-    }, [])
+    }, [closePopover])
   );
 
   useEvent({
     name: "scroll",
     handler: closeOnScroll ? handleScroll : null,
     target: scrollTarget ?? window,
+  });
+
+  const handleKeyDown = React.useCallback(
+    (event?: Event) => {
+      if (event instanceof KeyboardEvent && event.key === "Escape") {
+        closePopover();
+        triggerRef.current
+          ?.querySelector<HTMLElement>(
+            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          )
+          ?.focus();
+      }
+    },
+    [closePopover, triggerRef]
+  );
+
+  useEvent({
+    name: "keydown",
+    handler: isOpen ? handleKeyDown : null,
   });
 
   if (content == null) {
@@ -122,10 +152,16 @@ export function ExtendedPopover({
   const triggerProps = {
     ...(triggerOn === "click"
       ? {
-          onClick: () => toggle(),
+          onClick: () => {
+            toggle();
+            onOpenChange?.(!isOpen);
+          },
         }
       : {
-          onMouseEnter: () => open(),
+          onMouseEnter: () => {
+            open();
+            onOpenChange?.(true);
+          },
           onMouseLeave: () => {
             if (closeOn === "hover") {
               closePopover();

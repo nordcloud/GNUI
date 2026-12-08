@@ -1,0 +1,75 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import { Spacer } from "../components/spacer";
+import * as TruncationStories from "./OverflowTruncation.stories";
+
+<Meta of={TruncationStories} />
+
+# Overflow & Text Truncation
+
+> How to show text and tag collections that do not fit their container. Properties are described on the component pages: [`TruncatedText`](?path=/docs/components-truncatedtext--docs) and [`TagGroup`](?path=/docs/components-tag--docs#taggroup).
+
+<Spacer height="2.5rem" />
+
+## What to cut
+
+| Value                                              | Rule                                                                                       | Use             |
+| :------------------------------------------------- | :----------------------------------------------------------------------------------------- | :-------------- |
+| Names of objects, IDs, ARNs, URLs and descriptions | Cut at the end. The tooltip shows the full value.                                          | `TruncatedText` |
+| Collection of tags                                 | Never cut the text of a tag. Show `maxCount` tags and collapse the rest into the `+N` tag. | `TagGroup`      |
+
+<Spacer height="2.5rem" />
+
+### Do not cut
+
+> These values are always shown in full.
+
+- Page titles, headings and breadcrumbs.
+- Form labels.
+- Dates, statuses and counts.
+- Error and validation messages, notifications.
+- The name of an object in a destructive confirmation.
+
+<Spacer height="2.5rem" />
+
+## Requirements
+
+### TruncatedText
+
+The tooltip opens on pointer hover and on keyboard focus, and only when the text is actually cut. The text is cut only when its parent has a width that does not depend on the text.
+
+- **Flex row:** `TruncatedText` itself can shrink. If you wrap it in another flex item, give that wrapper `min-width: 0`, otherwise it never shrinks below the text width.
+- **Table with `table-layout: fixed`:** set the width of the other columns, as in the example below. In an auto layout the column grows with the text and nothing is cut.
+- **Table column with a percent width:** wrap the text in an element with `contain: inline-size` and a `min-width`, so the column takes the width the table gives it and does not collapse. In a column with a fixed width set `min-width: 0`, otherwise the minimum can be wider than the cell.
+- **Actions next to the text**, for example a copy button or a tag: place them as siblings of the text, outside of `TruncatedText`.
+
+<Spacer height="2.5rem" />
+
+### TagGroup
+
+The component does not measure the container, so make the column wide enough for `maxCount` tags. Click or keyboard-activate `+N` to open a popover listing the hidden tags. Long lists scroll inside the popover.
+
+- **maxCount:** the default is 3. Use fewer in narrow columns, check the width on the longest real tags, and use the same `maxCount` for the same entity everywhere.
+- **Table cell:** set `nowrap` so the tags stay on one line and the row keeps its height.
+- **Order:** put the tags users must not miss first. If users decide by the tags, for example by permissions, show all of them in a place where the user can see the full list, such as the details page.
+
+<Spacer height="2.5rem" />
+
+## Examples
+
+### Name in a table cell
+
+> The name is cut when the column is too narrow. The type below it is a secondary label and is cut the same way. The `New` tag is a sibling of the name, so it stays visible. Hover over the text to see it in full. Widen the container: a name that fits is shown in full, without a tooltip.
+
+<Canvas of={TruncationStories.TableCell} />
+
+### Tag collections
+
+> Move the slider to change `maxCount`. Tags beyond it are collapsed into the `+N` tag. Click `+N` to see the hidden tags; each tag has its own tooltip with the region status.
+
+<Canvas of={TruncationStories.TagCollectionOverflow} />
+
+### Tag collection in a table
+
+> Move the slider to change `maxCount`. With `nowrap` the tags stay on one line, so the number that fits depends on the column width. Here the column is 40rem wide and fits up to 3 tags.
+
+<Canvas of={TruncationStories.TagCollectionInTable} />

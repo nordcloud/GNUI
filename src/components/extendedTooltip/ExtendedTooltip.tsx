@@ -222,6 +222,7 @@ const StyledTooltip = styled.div<StyledTooltipProps>`
   position: fixed;
   min-width: 0;
   max-width: 16rem;
+  overflow-wrap: anywhere;
   font-size: ${theme.fontSizes.sm};
   line-height: 1rem;
   padding: ${theme.spacing.spacing02};
