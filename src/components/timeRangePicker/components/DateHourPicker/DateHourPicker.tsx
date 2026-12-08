@@ -62,6 +62,7 @@ export function DateHourPicker({
   weekCounts,
   countsLoading = false,
   disabledDays,
+  dateFormat,
   daysWithActivity,
   daysWithActivityLoading = false,
   keepSelectedWeekday = false,
@@ -226,6 +227,7 @@ export function DateHourPicker({
           selectedDate={selectedDate}
           disabledDays={disabledDays ?? []}
           loading={countsLoading}
+          dateFormat={dateFormat}
           onSelect={handleDateSelection}
         />
         <IconButton

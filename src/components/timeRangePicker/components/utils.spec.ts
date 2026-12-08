@@ -7,6 +7,7 @@ import {
   getTimeRangeDate,
   convertIntervalToTimeStrings,
   isSameTimeRange,
+  getDateString,
 } from "./utils";
 
 describe("getTimeRangeDate", () => {
@@ -174,5 +175,21 @@ describe("isSameTimeRange", () => {
         DEFAULT_TIME_RANGE_OPTIONS[3]
       )
     ).toBe(true);
+  });
+});
+
+describe("getDateString", () => {
+  const date = new Date(2026, 11, 7);
+
+  it("uses the browser locale when no format is provided", () => {
+    expect(getDateString(date)).toBe(
+      date.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit" })
+    );
+  });
+
+  it("follows the provided format", () => {
+    expect(getDateString(date, "dd MMM")).toBe("07 Dec");
+    expect(getDateString(date, "dd MMM yyyy")).toBe("07 Dec 2026");
+    expect(getDateString(date, "yyyy-MM-dd")).toBe("2026-12-07");
   });
 });
