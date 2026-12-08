@@ -163,7 +163,7 @@ export function TagGroup({
             <OverflowList
               ref={overflowListRef}
               id={overflowListId}
-              role="region"
+              role="group"
               tabIndex={0}
               aria-label={`${overflowCount} additional ${
                 overflowCount === 1 ? "tag" : "tags"

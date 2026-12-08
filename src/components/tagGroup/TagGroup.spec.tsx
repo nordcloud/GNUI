@@ -87,13 +87,13 @@ describe("tagGroup", () => {
     const trigger = screen.getByRole("button", { name: "Show 2 more tags" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(
-      screen.queryByRole("region", { name: "2 additional tags" })
+      screen.queryByRole("group", { name: "2 additional tags" })
     ).not.toBeInTheDocument();
 
     trigger.focus();
     userEvent.keyboard("{Enter}");
 
-    const list = screen.getByRole("region", { name: "2 additional tags" });
+    const list = screen.getByRole("group", { name: "2 additional tags" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     expect(trigger).toHaveAttribute("aria-controls", list.id);
     expect(list).toHaveTextContent("Two");
@@ -102,7 +102,7 @@ describe("tagGroup", () => {
     expect(list).toHaveFocus();
     userEvent.keyboard("{Escape}");
     expect(
-      screen.queryByRole("region", { name: "2 additional tags" })
+      screen.queryByRole("group", { name: "2 additional tags" })
     ).not.toBeInTheDocument();
     expect(trigger).toHaveFocus();
     expect(trigger).toHaveAttribute("aria-expanded", "false");
@@ -121,7 +121,7 @@ describe("tagGroup", () => {
     userEvent.click(trigger);
 
     expect(
-      screen.getByRole("region", { name: "2 additional tags" })
+      screen.getByRole("group", { name: "2 additional tags" })
     ).toBeInTheDocument();
     expect(trigger).toHaveFocus();
   });
@@ -143,7 +143,7 @@ describe("tagGroup", () => {
 
     userEvent.click(screen.getByRole("button", { name: "Show 17 more tags" }));
 
-    const list = screen.getByRole("region", { name: "17 additional tags" });
+    const list = screen.getByRole("group", { name: "17 additional tags" });
     expect(list).toHaveTextContent("Tag 4");
     expect(list).toHaveTextContent(manyTags[19]);
     expect(screen.getByText(manyTags[19])).toHaveStyle({
