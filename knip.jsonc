@@ -8,6 +8,8 @@
     "lodash.clonedeep",
     "@types/lodash.clonedeep",
     "eslint-plugin-storybook",
+    // Hoisted to the root so FlatCompat can resolve it for @nordcloud/eslint-config-pat/mixins/vitest
+    "@vitest/eslint-plugin",
     // Can be listed explicitly in the future
     "babel-plugin-styled-components"
   ],
