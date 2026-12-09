@@ -23,7 +23,7 @@ export default {
   ],
   plugins: [
     typescript({
-      include: ["src/**/*.{ts,tsx}"],
+      include: ["**/*.{ts,tsx}"],
       useTsconfigDeclarationDir: true,
       tsconfigOverride: {
         exclude: [

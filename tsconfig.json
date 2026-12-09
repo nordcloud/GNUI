@@ -2,6 +2,7 @@
   "compilerOptions": {
     "target": "ESNext",
     "outDir": "dist",
+    "rootDir": "./src",
     "lib": ["dom", "dom.iterable", "esnext"],
     "declaration": true,
     "declarationDir": "dist",
@@ -13,6 +14,7 @@
     "forceConsistentCasingInFileNames": true,
     "module": "esnext",
     "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
