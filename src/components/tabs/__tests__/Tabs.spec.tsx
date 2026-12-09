@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { vi } from "vitest";
 import { Button } from "../../button";
@@ -80,17 +80,17 @@ test("custom label is rendered properly", () => {
 test("captions are rendered inside label", () => {
   render(<TabsTestComponent />);
 
-  const captionContainer1 = screen.getByText(TAB1_CAPTION, { selector: "p" });
-  expect(captionContainer1.parentElement).toHaveAttribute(
-    "aria-selected",
-    "true"
-  );
+  const [firstTab, secondTab] = screen.getAllByRole("tab");
 
-  const captionContainer2 = screen.getByText(TAB2_CAPTION, { selector: "p" });
-  expect(captionContainer2.parentElement).toHaveAttribute(
-    "aria-selected",
-    "false"
-  );
+  expect(
+    within(firstTab).getByText(TAB1_CAPTION, { selector: "p" })
+  ).toBeInTheDocument();
+  expect(firstTab).toHaveAttribute("aria-selected", "true");
+
+  expect(
+    within(secondTab).getByText(TAB2_CAPTION, { selector: "p" })
+  ).toBeInTheDocument();
+  expect(secondTab).toHaveAttribute("aria-selected", "false");
 });
 
 test("disabled tabs are not interactive", () => {
@@ -104,7 +104,10 @@ test("disabled tabs are not interactive", () => {
   expect(screen.getByText(TAB1_CONTENT)).toBeInTheDocument();
   expect(screen.queryByText(TAB3_CONTENT)).not.toBeInTheDocument();
 
-  expect(thirdTab.parentElement).toHaveAttribute("aria-selected", "false");
+  expect(screen.getAllByRole("tab")[2]).toHaveAttribute(
+    "aria-selected",
+    "false"
+  );
 });
 
 test("button actions are executed on click", () => {

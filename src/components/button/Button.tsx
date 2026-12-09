@@ -72,6 +72,12 @@ export const Button: ButtonComponent = React.forwardRef(
 type ButtonIconProps = Pick<ButtonProps, "icon" | "initialState">;
 
 function ButtonIcon({ initialState, icon }: ButtonIconProps) {
+  const defaultIcon = icon ? <SVGIcon name={icon} /> : null;
+
+  if (initialState === undefined) {
+    return defaultIcon;
+  }
+
   switch (initialState) {
     case "success":
       return <SVGIcon name="checkmark" />;
@@ -84,7 +90,7 @@ function ButtonIcon({ initialState, icon }: ButtonIconProps) {
         </div>
       );
     default:
-      return icon ? <SVGIcon name={icon} /> : null;
+      return defaultIcon;
   }
 }
 
@@ -169,6 +175,10 @@ const changeSeverity = (severity: string) => {
 };
 
 const changeStatus = (status?: ButtonProps["status"]) => {
+  if (status === undefined) {
+    return null;
+  }
+
   switch (status) {
     case "danger":
       return {

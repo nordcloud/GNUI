@@ -19,7 +19,9 @@ export const Default: StoryObj = {
       }}
     >
       <StickyBar>
-        Some description text<a href="#">link text</a>
+        Some description text
+        {/* eslint-disable-next-line jsx-a11y/anchor-is-valid */}
+        <a href="#">link text</a>
       </StickyBar>
       <Spacer height="5rem" />
       <Box border="default">Sample content</Box>

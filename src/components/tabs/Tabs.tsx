@@ -182,7 +182,7 @@ const NextButton = styled(Button)`
 `;
 
 type ButtonPreviousProps = {
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   children?: React.ReactNode;
 };
 
@@ -191,7 +191,7 @@ export function ButtonPrevious({ onClick, children }: ButtonPreviousProps) {
 }
 
 type ButtonNextProps = {
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
   children?: React.ReactNode;
 };
 
@@ -277,6 +277,7 @@ type TabsProps = {
 };
 
 export function Tabs({ name, wizard, children, handleTab, step }: TabsProps) {
+  // React.Children.toArray assigns a key to every element
   const items = React.Children.toArray(
     flattenChildren(children)
   ) as React.ReactElement<TabProps>[];
@@ -289,7 +290,7 @@ export function Tabs({ name, wizard, children, handleTab, step }: TabsProps) {
             child.props;
           return (
             <Tab
-              key={key}
+              key={child.key}
               wizard={wizard}
               width={width}
               step={key + 1}
@@ -317,7 +318,7 @@ export function Tabs({ name, wizard, children, handleTab, step }: TabsProps) {
             buttons,
           } = child.props;
           return (
-            <React.Fragment key={key}>
+            <React.Fragment key={child.key}>
               <TabsContent>{innerChildren}</TabsContent>
               {buttons != null && (
                 <TabsStatusButtons buttonsJustify={buttonsJustify}>

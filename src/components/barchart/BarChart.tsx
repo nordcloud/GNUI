@@ -54,6 +54,7 @@ export function BarChart({ values, ...visualProps }: BarProps) {
     <StyledBarChart {...visualProps}>
       <g>
         {percentageValues.map(({ size, x, color }, index) => (
+          // eslint-disable-next-line react/no-array-index-key
           <rect key={index} x={`${x}%`} width={`${size}%`} fill={color} />
         ))}
       </g>

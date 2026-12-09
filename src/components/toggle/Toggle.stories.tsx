@@ -12,10 +12,10 @@ export default meta;
 
 export const Default: StoryObj = {
   render: () => {
-    const { isOpen: value, toggle } = useDisclosure();
+    const { isOpen: isEnabled, toggle } = useDisclosure();
 
     return (
-      <Toggle labelText="Default" value={value} onChange={() => toggle()} />
+      <Toggle labelText="Default" value={isEnabled} onChange={() => toggle()} />
     );
   },
 
@@ -24,14 +24,14 @@ export const Default: StoryObj = {
 
 export const Small: StoryObj = {
   render: () => {
-    const { isOpen: value, toggle } = useDisclosure();
+    const { isOpen: isEnabled, toggle } = useDisclosure();
 
     return (
       <Toggle
         size="small"
         labelText="Small"
         name="small"
-        value={value}
+        value={isEnabled}
         onChange={toggle}
       />
     );
@@ -42,7 +42,7 @@ export const Small: StoryObj = {
 
 export const Status: StoryObj = {
   render: () => {
-    const { isOpen: value, toggle } = useDisclosure();
+    const { isOpen: isEnabled, toggle } = useDisclosure();
 
     return (
       <div>
@@ -51,7 +51,7 @@ export const Status: StoryObj = {
             status="success"
             labelText="Success!"
             name="success"
-            value={value}
+            value={isEnabled}
             onChange={toggle}
           />
         </p>
@@ -61,7 +61,7 @@ export const Status: StoryObj = {
             status="danger"
             labelText="Danger"
             name="danger"
-            value={value}
+            value={isEnabled}
             onChange={toggle}
           />
         </p>
@@ -71,7 +71,7 @@ export const Status: StoryObj = {
             status="warning"
             labelText="Warning"
             name="warning"
-            value={value}
+            value={isEnabled}
             onChange={toggle}
           />
         </p>
@@ -81,7 +81,7 @@ export const Status: StoryObj = {
             status="notification"
             labelText="Notification"
             name="notification"
-            value={value}
+            value={isEnabled}
             onChange={toggle}
           />
         </p>

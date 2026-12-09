@@ -18,10 +18,10 @@ export const IndeterminateCheckbox = React.forwardRef<HTMLInputElement, Props>(
 
     return (
       <Checkbox
-        id={id}
-        withoutLabel
-        isIndeterminate={indeterminate}
         ref={resolvedRef}
+        withoutLabel
+        id={id}
+        isIndeterminate={indeterminate}
         {...rest}
       />
     );

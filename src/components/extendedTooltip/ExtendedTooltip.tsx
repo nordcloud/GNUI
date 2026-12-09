@@ -261,6 +261,10 @@ function getColor(status: Status) {
 }
 
 const changeStatus = (status?: Status) => {
+  if (status === undefined) {
+    return theme.color.interactive.primary;
+  }
+
   switch (status) {
     case "danger":
       return theme.color.interactive.error;

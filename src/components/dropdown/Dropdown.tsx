@@ -99,15 +99,15 @@ export function Dropdown({
           {showSearch && (
             <>
               <Input
+                small
+                // eslint-disable-next-line jsx-a11y/no-autofocus
+                autoFocus
                 type="search"
                 value={search}
                 name="filter"
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                   setSearch(event.target.value)
                 }
-                small
-                // eslint-disable-next-line jsx-a11y/no-autofocus
-                autoFocus
               />
               <Spacer height={theme.spacing.spacing02} />
             </>

@@ -1,10 +1,10 @@
-export { awsIcons } from "./aws-resource";
-export { cloudIcons } from "./cloud-provider";
-export { klarityIcons } from "./klarity-resource";
+export { awsIcons } from "./awsResource";
+export { cloudIcons } from "./cloudProvider";
+export { klarityIcons } from "./klarityResource";
 export { menuIcons } from "./menu";
-export { osComponentsIcons } from "./os-components";
-export { osProviderIcons } from "./os-provider";
+export { osComponentsIcons } from "./osComponents";
+export { osProviderIcons } from "./osProvider";
 export { NCIcons } from "./nc";
 export { uiIcons } from "./ui";
-export { resourceCategories } from "./resource-categories";
-export { externalServices } from "./external-services";
+export { resourceCategories } from "./resourceCategories";
+export { externalServices } from "./externalServices";

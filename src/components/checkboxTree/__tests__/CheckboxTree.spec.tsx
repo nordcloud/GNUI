@@ -70,16 +70,15 @@ test("setting pre-expanded items", async () => {
     expanded: ["meat", "meat->pork"],
   });
 
-  await screen.findByText("Pork");
-  await screen.findByText("Ham");
+  await expect(screen.findByText("Pork")).resolves.toBeInTheDocument();
+  await expect(screen.findByText("Ham")).resolves.toBeInTheDocument();
 });
 
 test("setting pre-selected items", () => {
-  const view = renderComponent({
+  renderComponent({
     composition: data,
     selected: ["meat"],
   });
-  const checkbox = view.container.querySelector("#meat");
 
-  expect(checkbox).toHaveProperty("checked", true);
+  expect(screen.getByRole("checkbox", { name: "Meat" })).toBeChecked();
 });

@@ -5,7 +5,7 @@ import ContentLoader from "react-content-loader";
 import theme from "../../theme";
 
 function generateNumbers(limit: number) {
-  return Array.from(Array(limit), (_e, i) => i + 1);
+  return Array.from({ length: limit }, (_value, index) => index + 1);
 }
 
 type Props = {
