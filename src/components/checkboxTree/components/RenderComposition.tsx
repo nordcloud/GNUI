@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import theme from "../../../theme";
 import { HeaderIcon as ToggleIcon } from "../../accordion";
 import { Checkbox } from "../../checkbox";
