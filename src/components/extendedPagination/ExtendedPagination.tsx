@@ -1,4 +1,3 @@
-import * as React from "react";
 import { When } from "react-if";
 import {
   IExtendedPaginationProps,

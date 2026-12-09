@@ -1,4 +1,3 @@
-import * as React from "react";
 import theme from "../../../theme";
 import { SVGIcon } from "../../svgicon";
 import { PathName } from "../../svgicon/paths";

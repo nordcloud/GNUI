@@ -1,4 +1,3 @@
-import * as React from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import { LoadMore } from "./LoadMore";
 import { LoadMoreList } from "./LoadMoreList";

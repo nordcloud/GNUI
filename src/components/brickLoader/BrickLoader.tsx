@@ -1,10 +1,9 @@
 /* Copyright (c) 2021-2022 Nordcloud Oy or its affiliates. All Rights Reserved. */
 
-import * as React from "react";
 import ContentLoader, { IContentLoaderProps } from "react-content-loader";
 import theme from "../../theme";
 
-type Props = { height?: string } & IContentLoaderProps;
+type Props = IContentLoaderProps & { height?: string };
 
 export function BrickLoader({ height, ...props }: Props) {
   return (
