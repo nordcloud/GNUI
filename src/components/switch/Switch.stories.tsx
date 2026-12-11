@@ -34,7 +34,7 @@ export const Position = {
 
 export const Severity: StoryObj = {
   render: () => {
-    const { isOpen: checked, toggle } = useDisclosure(true);
+    const { isOpen: isChecked, toggle } = useDisclosure(true);
 
     return (
       <GnuiContainer>
@@ -43,7 +43,7 @@ export const Severity: StoryObj = {
           name="label1"
           severity="warning"
           labelText="My Switch Button Warning"
-          checked={checked}
+          checked={isChecked}
           onClick={() => toggle()}
         />
         <Spacer height="1rem" />
@@ -52,7 +52,7 @@ export const Severity: StoryObj = {
           name="label2"
           severity="danger"
           labelText="My Switch Button Danger"
-          checked={checked}
+          checked={isChecked}
           onClick={() => toggle()}
         />
         <Spacer height="1rem" />
@@ -61,7 +61,7 @@ export const Severity: StoryObj = {
           name="label3"
           severity="success"
           labelText="My Switch Button Success"
-          checked={checked}
+          checked={isChecked}
           onClick={() => toggle()}
         />
         <Spacer height="1rem" />
@@ -70,7 +70,7 @@ export const Severity: StoryObj = {
           name="label4"
           severity="notification"
           labelText="My Switch Button Notification"
-          checked={checked}
+          checked={isChecked}
           onClick={() => toggle()}
         />
         <Spacer height="1rem" />
@@ -79,7 +79,7 @@ export const Severity: StoryObj = {
           name="label4"
           severity="primary"
           labelText="My Switch Button Notification"
-          checked={checked}
+          checked={isChecked}
           onClick={() => toggle()}
         />
       </GnuiContainer>

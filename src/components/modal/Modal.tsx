@@ -57,9 +57,9 @@ export function Modal({
               <ModalActions>
                 {actions
                   ?.sort((a, b) => a.order || 0 - b.order || 0)
-                  .map((action, index) => (
+                  .map((action) => (
                     <ModalAction
-                      key={`modal-action-${index}`}
+                      key={`modal-action-${action.label}`}
                       title={action.label}
                       severity={action.severity}
                       disabled={action.disabled}

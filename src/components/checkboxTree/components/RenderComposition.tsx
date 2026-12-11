@@ -1,11 +1,9 @@
-import React from "react";
-
+import * as React from "react";
 import theme from "../../../theme";
 import { HeaderIcon as ToggleIcon } from "../../accordion";
 import { Checkbox } from "../../checkbox";
 import { FlexContainer } from "../../container";
 import { SVGIcon } from "../../svgicon";
-
 import * as Styled from "../styled";
 import { Composition, RenderCompositionProps } from "../types";
 import { getChildrenUids, getParentsUids } from "../utils";
@@ -53,7 +51,7 @@ export function RenderComposition({
     ) {
       setSelectedList([...selectedList, uid]);
     }
-  }, [selectedList, setSelectedList, parent, uid]);
+  }, [selectedList, setSelectedList, parent, uid, children]);
 
   React.useEffect(() => {
     if (
@@ -64,7 +62,7 @@ export function RenderComposition({
       const childrenUids = getChildrenUids(parent);
       setSelectedList([...selectedList, ...childrenUids]);
     }
-  }, [selectedList]);
+  }, [selectedList, setSelectedList, parent, uid]);
 
   return (
     <Styled.Indentation

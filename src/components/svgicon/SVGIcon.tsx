@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/filename-case -- SVGIcon keeps its all-caps name for backwards compatibility with existing imports */
 import * as React from "react";
 import styled, { css } from "styled-components";
 import theme from "../../theme";

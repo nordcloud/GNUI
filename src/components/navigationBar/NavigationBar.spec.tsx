@@ -1,3 +1,6 @@
+// The icons are decorative SVGs without an accessible role or name, so they can only be located through the DOM
+/* eslint-disable testing-library/no-container, testing-library/no-node-access */
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MenuItem } from "./MenuItem";

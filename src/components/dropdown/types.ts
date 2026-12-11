@@ -3,5 +3,5 @@ type LabeledOption = {
   label?: string;
 };
 
-export type Option = string | LabeledOption;
+export type Option = LabeledOption | string;
 export type OptionKey = "label" | "value";

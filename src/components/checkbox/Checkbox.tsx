@@ -1,6 +1,8 @@
 import * as React from "react";
 import styled, { css } from "styled-components";
 import theme from "../../theme";
+// Flex is deprecated, but FlexContainer lacks Container's base styles (width, font, box-sizing)
+// eslint-disable-next-line import/no-deprecated
 import { GnuiContainer, Flex } from "../container";
 
 export type CheckboxProps = React.InputHTMLAttributes<HTMLInputElement> & {

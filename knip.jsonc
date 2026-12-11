@@ -1,6 +1,5 @@
 {
   "$schema": "https://unpkg.com/knip@next/schema.json",
-  "entry": ["src/index.ts!"],
   "project": ["src/**/*.{ts,tsx,mdx}!", ".storybook/**/*.{js,ts}"],
   "ignoreDependencies": [
     // False-positives
@@ -8,15 +7,11 @@
     "lodash.clonedeep",
     "@types/lodash.clonedeep",
     "eslint-plugin-storybook",
-    // Can be listed explicitly in the future
-    "babel-plugin-styled-components"
+    // Hoisted to the root so FlatCompat can resolve it for @nordcloud/eslint-config-pat/mixins/vitest
+    "@vitest/eslint-plugin"
   ],
   "rules": {
     "enumMembers": "warn"
   },
-  "ignore": [
-    "**/*.d.ts",
-    "**/__mockups__",
-    "src/components/svgicon/icons/index.t"
-  ]
+  "ignore": []
 }

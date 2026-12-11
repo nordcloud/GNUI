@@ -6,8 +6,8 @@ import theme from "../../theme";
 export type SpinnerProps = {
   size?: "lg" | "md" | "sm" | "xl" | "xxl";
   color?: "danger" | "notification" | "success" | "warning" | "white";
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
-  onChange?: (e: React.FormEvent<HTMLInputElement>) => void;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  onChange?: (event: React.FormEvent<HTMLInputElement>) => void;
   ninja?: boolean;
 };
 

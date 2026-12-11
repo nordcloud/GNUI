@@ -1,8 +1,6 @@
 import * as React from "react";
-
 import { RenderComposition } from "./components/RenderComposition";
 import { TreeWrap } from "./styled";
-
 import { CheckboxTreeProps } from "./types";
 import { getParentsUids, preProcessTree } from "./utils";
 
@@ -42,19 +40,20 @@ export function CheckboxTree({
 
   const getParentsUidsMemo = React.useMemo(
     () => selected?.map((id) => getParentsUids(id, preferredSeparator)).flat(),
-    [selected]
+    [selected, preferredSeparator]
   );
 
   React.useEffect(() => {
     const allUids = getParentsUidsMemo ?? [];
 
     setIndeterminate(allUids);
-  }, [selected]);
+  }, [getParentsUidsMemo]);
 
   return (
     <TreeWrap disabled={disabled}>
       {processedTree.map((comp, index) => (
         <RenderComposition
+          key={comp.uid}
           selectedList={selected ?? []}
           expandedList={expanded ?? []}
           setSelectedList={setSelectedList}
@@ -62,7 +61,6 @@ export function CheckboxTree({
           indeterminate={indeterminate}
           preferredSeparator={preferredSeparator}
           isFirstElement={index === 0}
-          key={comp.uid}
           {...comp}
         />
       ))}

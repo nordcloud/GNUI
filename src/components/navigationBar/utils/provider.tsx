@@ -18,28 +18,38 @@ export function NavigationBarProvider({
   children,
   popoverConfig = popoverConfigDefault,
 }: Props) {
-  const { isOpen: expanded, toggle: setExpanded } = useDisclosure();
+  const { isOpen: isExpanded, toggle: setIsExpanded } = useDisclosure();
   const {
-    isOpen: expandedDone,
+    isOpen: isExpandedDone,
     close: closeExpandedDone,
     toggle: setExpandedDone,
   } = useDisclosure();
 
-  const handleExpand = () => {
-    if (expanded) {
+  const handleExpand = React.useCallback(() => {
+    if (isExpanded) {
       closeExpandedDone();
     }
-    setExpanded();
-  };
+    setIsExpanded();
+  }, [isExpanded, closeExpandedDone, setIsExpanded]);
 
-  const value = {
-    expanded,
-    expandedDone,
-    handleExpand,
-    popoverConfig,
-    setExpanded,
-    setExpandedDone,
-  };
+  const value = React.useMemo(
+    () => ({
+      expanded: isExpanded,
+      expandedDone: isExpandedDone,
+      handleExpand,
+      popoverConfig,
+      setExpanded: setIsExpanded,
+      setExpandedDone,
+    }),
+    [
+      isExpanded,
+      isExpandedDone,
+      handleExpand,
+      popoverConfig,
+      setIsExpanded,
+      setExpandedDone,
+    ]
+  );
 
   return (
     <NavigationBarContext.Provider value={value}>

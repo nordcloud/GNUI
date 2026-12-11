@@ -1,3 +1,4 @@
+/* eslint-disable unicorn/filename-case -- SVGIcon keeps its all-caps name for backwards compatibility with existing imports */
 import { Meta, StoryObj } from "@storybook/react-vite";
 import CopyToClipboard from "react-copy-to-clipboard";
 import { theme } from "../..";

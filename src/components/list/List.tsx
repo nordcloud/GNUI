@@ -91,8 +91,9 @@ export function List(props: IListProps & SpaceProps) {
           );
         }
 
-        // List of strings or numbers
+        // List of strings or numbers, which have no stable identifier
         return (
+          // eslint-disable-next-line react/no-array-index-key
           <StyledListItem key={index} {...props}>
             {item}
           </StyledListItem>

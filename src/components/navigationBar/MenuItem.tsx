@@ -1,4 +1,3 @@
-import * as React from "react";
 import theme from "../../theme";
 import { FlexContainer } from "../container/Container";
 import { ExtendedPopover } from "../extendedPopover";

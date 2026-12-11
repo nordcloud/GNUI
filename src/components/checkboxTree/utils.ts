@@ -79,7 +79,7 @@ const removeObject = (tree: Composition[], uid: string) => {
       for (const [index] of childsArray.entries()) {
         if (childsArray[index].uid === uid) {
           childsArray.splice(Number(index), 1);
-        } else if (childsArray[index].children) {
+        } else {
           loop(childsArray[index].children);
         }
       }

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Meta, StoryObj } from "@storybook/react-vite";
 import styled from "styled-components";
 import { Box } from "../components/box";
