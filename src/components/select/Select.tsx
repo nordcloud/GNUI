@@ -272,5 +272,14 @@ function SelectInner<
   );
 }
 
-export const Select = React.forwardRef(SelectInner);
+export const Select: <
+  Option = unknown,
+  IsMulti extends boolean = false,
+  Group extends GroupBase<Option> = GroupBase<Option>,
+>(
+  props: React.RefAttributes<SelectInstance<Option, IsMulti, Group>> &
+    ReactSelectProps<Option, IsMulti, Group> & {
+      isError?: boolean;
+    }
+) => React.ReactElement | null = React.forwardRef(SelectInner);
 export type { SelectInstance } from "react-select";
