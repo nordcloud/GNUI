@@ -92,7 +92,7 @@
     "@types/react-dom": "^18.3.7",
     "@types/react-helmet": "^6.1.11",
     "@types/styled-components": "^5.1.36",
-    "@typescript-eslint/parser": "8.75.0",
+    "@typescript-eslint/parser": "8.79.0",
     "@vitejs/plugin-react": "^4.7.0",
     "@vitest/eslint-plugin": "^1.6.28",
     "babel-plugin-styled-components": "^1.13.3",
